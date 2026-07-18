@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Typography: local Geist variable font (see @font-face in <style>) -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+
+  /* ===== GEIST TYPOGRAPHY SYSTEM ===== */
+  @font-face {
+    font-family: 'Geist';
+    src: url('./Font/Geist/Geist-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  * { font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+  /* Hierarchy carried by weight, not color. ExtraBold (800) reserved for major headings. */
+  h1 { font-weight: 800 !important; letter-spacing: -0.04em !important; line-height: 0.95 !important; }
+  h2 { font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1.05 !important; }
+  h3 { font-weight: 700 !important; letter-spacing: -0.02em !important; line-height: 1.10 !important; }
+  h4, h5, h6 { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+  p { font-weight: 400 !important; line-height: 1.65 !important; }
+
+  .nc-brand { font-weight: 700 !important; letter-spacing: -0.02em !important; }
+  .nc-link, .nc-foot-link { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+  button { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+  input, select, textarea { font-weight: 400 !important; }
+  input::placeholder, textarea::placeholder { opacity: 0.6; }
+  .nc-input:focus { border-color: #006AFF !important; box-shadow: 0 0 0 4px rgba(0,106,255,0.10) !important; outline: none; }
+  .nc-link:hover { color: #006AFF !important; }
+  .nc-foot-link:hover { color: #ffffff !important; }
+  .nc-step.active { background: #006AFF; color: #fff; border-color: #006AFF; }
+  .nc-step.done { background: #e8f1ff; color: #006AFF; border-color: #006AFF; }
+  .nc-chip { cursor: pointer; transition: background .14s, border-color .14s, color .14s; }
+  .nc-chip.selected { background: #006AFF; color: #fff; border-color: #006AFF; }
+</style>
+</helmet>
+
+<div style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0b1f44; background: #ffffff; min-height: 100%;">
+
+  <!-- HEADER -->
+  <header style="position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid #e6ebf3; display: flex; align-items: center; justify-content: space-between; padding: 14px 44px;">
+    <a href="./Nationwide Chiropractic.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;">
+      <span style="width: 42px; height: 42px; border-radius: 0; background: linear-gradient(140deg, #006AFF, #002B80); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,43,128,0.28);">
+        <span style="position: relative; width: 20px; height: 20px; display: block;">
+          <span style="position: absolute; left: 8px; top: 1px; width: 4px; height: 18px; background: #fff; border-radius: 0;"></span>
+          <span style="position: absolute; left: 1px; top: 8px; width: 18px; height: 4px; background: #FF6F00; border-radius: 0;"></span>
+        </span>
+      </span>
+      <span style="display: flex; flex-direction: column; line-height: 1;">
+        <span class="nc-brand" style="font-weight: 900; font-size: 19px; letter-spacing: -0.4px;">Nationwide<span style="color: #006AFF;">Chiro</span></span>
+        <span style="font-weight: 600; font-size: 11px; letter-spacing: 2px; color: #8593ab; margin-top: 3px;">U.S. CARE DIRECTORY</span>
+      </span>
+    </a>
+    <nav style="display: flex; align-items: center; gap: 30px;">
+      <a class="nc-link" href="./Nationwide Chiropractic.dc.html" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Home</a>
+      <a class="nc-link" href="./Nationwide Chiropractic.dc.html#about" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">About</a>
+      <a class="nc-link" href="./Nationwide Chiropractic.dc.html#resources" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Resources</a>
+      <a class="nc-link" href="./Nationwide Chiropractic.dc.html#contact" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Contact</a>
+      <a href="./Add Your Practice.dc.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: #FF6F00; color: #fff; font-weight: 600; font-size: 14px; padding: 11px 20px; border-radius: 0; box-shadow: 0 6px 16px rgba(255,111,0,0.32);">
+        <span style="font-size: 18px; line-height: 0; margin-top: -1px;">+</span> Add Your Practice
+      </a>
+    </nav>
+  </header>
+
+  <!-- HERO BAND -->
+  <div style="background: linear-gradient(120deg, #006AFF 0%, #002B80 100%); padding: 54px 44px 60px;">
+    <div style="max-width: 720px; margin: 0 auto; text-align: center;">
+      <span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; font-size: 12px; letter-spacing: 1px; padding: 7px 14px; border-radius: 0;">FOR PROVIDERS</span>
+      <h1 style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 42px; font-weight: 900; letter-spacing: -1.2px; color: #fff; margin: 18px 0 14px; line-height: 1.05;">List your practice on the map.</h1>
+      <p style="font-size: 18px; line-height: 1.6; color: #c4d6ff; font-weight: 500; margin: 0;">Join thousands of verified chiropractors already in the directory. Your free profile goes live on the interactive U.S. map and is searchable by city, state, and specialty.</p>
+      <!-- Benefits row -->
+      <div style="display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 32px;">
+        <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 9px; color: #e0ecff; font-weight: 600; font-size: 14px;">
+            <span style="width: 28px; height: 28px; border-radius: 0; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 15px;">{{ b.icon }}</span>
+            {{ b.label }}
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS STEPS -->
+  <div style="background: #f5f8fc; border-bottom: 1px solid #e6ebf3; padding: 0 44px;">
+    <div style="max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: center; padding: 20px 0; gap: 0;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <div style="width: 34px; height: 34px; border-radius: 50%; border: 2px solid {{ st.borderColor }}; background: {{ st.bg }}; color: {{ st.color }}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;">{{ st.num }}</div>
+            <span style="font-weight: 600; font-size: 14px; color: {{ st.labelColor }}; white-space: nowrap;">{{ st.label }}</span>
+          </div>
+          <sc-if value="{{ st.showLine }}" hint-placeholder-val="{{ true }}">
+            <div style="width: 40px; height: 2px; background: {{ st.lineColor }}; margin: 0 12px;"></div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div style="background: #f5f8fc; padding: 48px 44px 72px;">
+    <div style="max-width: 720px; margin: 0 auto;">
+
+      <sc-if value="{{ !submitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background: #fff; border: 1px solid #e6ebf3; border-radius: 0; box-shadow: 0 20px 50px rgba(11,31,68,0.08); padding: 40px 44px;">
+
+          <!-- PAGE 1: Info, Practice, Specialties, About -->
+          <sc-if value="{{ isPage1 }}" hint-placeholder-val="{{ true }}">
+
+          <!-- Section: Your Info -->
+          <div style="margin-bottom: 36px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 22px;">
+              <div style="width: 34px; height: 34px; border-radius: 0; background: #eaf1ff; color: #006AFF; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;">1</div>
+              <h2 style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.3px;">Your Information</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div>
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">First Name</label>
+                <input class="nc-input" value="{{ form.firstName }}" onInput="{{ onFirstName }}" placeholder="Jane" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">Last Name</label>
+                <input class="nc-input" value="{{ form.lastName }}" onInput="{{ onLastName }}" placeholder="Doe" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">Professional Title</label>
+                <input class="nc-input" value="{{ form.title }}" onInput="{{ onTitle }}" placeholder="e.g. Doctor of Chiropractic (DC)" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">Email Address</label>
+                <input class="nc-input" value="{{ form.email }}" onInput="{{ onEmail }}" type="email" placeholder="jane@yourpractice.com" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">Phone Number</label>
+                <input class="nc-input" value="{{ form.phone }}" onInput="{{ onPhone }}" type="tel" placeholder="(555) 000-0000" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+            </div>
+          </div>
+
+          <div style="height: 1px; background: #eef2f8; margin-bottom: 32px;"></div>
+
+          <!-- Section: Practice Info -->
+          <div style="margin-bottom: 36px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 22px;">
+              <div style="width: 34px; height: 34px; border-radius: 0; background: #eaf1ff; color: #006AFF; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;">2</div>
+              <h2 style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.3px;">Practice Details</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div style="grid-column: 1 / -1;">
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">Practice Name</label>
+                <input class="nc-input" value="{{ form.practiceName }}" onInput="{{ onPracticeName }}" placeholder="e.g. Align Spine & Wellness" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">Street Address</label>
+                <input class="nc-input" value="{{ form.address }}" onInput="{{ onAddress }}" placeholder="123 Main St" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">City</label>
+                <input class="nc-input" value="{{ form.city }}" onInput="{{ onCity }}" placeholder="e.g. Austin" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">State</label>
+                <select class="nc-input" value="{{ form.state }}" onChange="{{ onState }}" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; background: #fafbfd; appearance: none; cursor: pointer;">
+                  <option value="">Select state…</option>
+                  <sc-for list="{{ stateOptions }}" as="so" hint-placeholder-count="50">
+                    <option value="{{ so.val }}">{{ so.label }}</option>
+                  </sc-for>
+                </select>
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">ZIP Code</label>
+                <input class="nc-input" value="{{ form.zip }}" onInput="{{ onZip }}" placeholder="78701" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px; letter-spacing: 0.2px;">Practice Website</label>
+                <input class="nc-input" value="{{ form.website }}" onInput="{{ onWebsite }}" placeholder="https://yourpractice.com" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; transition: border-color .15s, box-shadow .15s; background: #fafbfd;">
+              </div>
+            </div>
+          </div>
+
+          <div style="height: 1px; background: #eef2f8; margin-bottom: 32px;"></div>
+
+          <!-- Section: Specialty -->
+          <div style="margin-bottom: 36px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+              <div style="width: 34px; height: 34px; border-radius: 0; background: #eaf1ff; color: #006AFF; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;">3</div>
+              <h2 style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.3px;">Specialties</h2>
+            </div>
+            <p style="font-size: 14px; color: #8593ab; font-weight: 600; margin: 0 0 18px 46px;">Select all that apply to your practice.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <sc-for list="{{ specialties }}" as="sp" hint-placeholder-count="9">
+                <button class="nc-chip {{ sp.selClass }}" onClick="{{ sp.onToggle }}" style="border: 1.5px solid #dde5f0; background: #fff; color: #0b1f44; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 13.5px; padding: 9px 16px; border-radius: 0; cursor: pointer;">
+                  {{ sp.label }}
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="height: 1px; background: #eef2f8; margin-bottom: 32px;"></div>
+
+          <!-- Section: About -->
+          <div style="margin-bottom: 36px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 22px;">
+              <div style="width: 34px; height: 34px; border-radius: 0; background: #eaf1ff; color: #006AFF; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;">4</div>
+              <h2 style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.3px;">About Your Practice</h2>
+            </div>
+            <textarea class="nc-input" onInput="{{ onBio }}" placeholder="Tell patients what makes your practice unique — your approach, experience, philosophy, and the conditions you treat most often." style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; min-height: 130px; resize: vertical; transition: border-color .15s, box-shadow .15s; background: #fafbfd; line-height: 1.6;"></textarea>
+            <div style="text-align: right; font-size: 13px; color: #a8b5c9; font-weight: 600; margin-top: 6px;">{{ bioCharCount }} / 500</div>
+          </div>
+
+          <!-- Error notice -->
+          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+            <div style="background: #fff4f0; border: 1.5px solid #ffcbb0; border-radius: 0; padding: 14px 18px; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 14px; color: #b93a00;">
+              <span style="font-size: 20px;">⚠</span> {{ errorMsg }}
+            </div>
+          </sc-if>
+
+          <!-- Error notice page 1 -->
+          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+            <div style="background: #fff4f0; border: 1.5px solid #ffcbb0; border-radius: 0; padding: 14px 18px; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 14px; color: #b93a00;">
+              <span style="font-size: 20px;">⚠</span> {{ errorMsg }}
+            </div>
+          </sc-if>
+
+          <!-- Continue button -->
+          <button onClick="{{ onNextPage }}" style="width: 100%; border: none; background: #006AFF; color: #fff; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; font-size: 17px; padding: 18px; border-radius: 0; cursor: pointer; box-shadow: 0 12px 28px rgba(0,106,255,0.25); letter-spacing: 0.2px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+            Continue to Payment
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+          </button>
+
+          </sc-if>
+
+          <!-- PAGE 2: Payment -->
+          <sc-if value="{{ isPage2 }}" hint-placeholder-val="{{ false }}">
+
+          <div style="height: 1px; background: #eef2f8; margin-bottom: 32px;"></div>
+
+          <!-- Section: Payment -->
+          <div style="margin-bottom: 36px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 22px;">
+              <div style="width: 34px; height: 34px; border-radius: 0; background: #eaf1ff; color: #006AFF; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;">4</div>
+              <h2 style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.3px;">Choose a Plan</h2>
+            </div>
+
+            <!-- Plan cards -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 28px;">
+              <sc-for list="{{ plans }}" as="pl" hint-placeholder-count="3">
+                <div onClick="{{ pl.onSelect }}" style="border: 2px solid {{ pl.borderColor }}; border-radius: 0; padding: 20px 18px; cursor: pointer; background: {{ pl.bg }}; position: relative; transition: border-color .15s, background .15s;">
+                  <sc-if value="{{ pl.popular }}" hint-placeholder-val="{{ false }}">
+                    <span style="position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #FF6F00; color: #fff; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; padding: 4px 12px; border-radius: 0; white-space: nowrap;">MOST POPULAR</span>
+                  </sc-if>
+                  <div style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0b1f44; margin-bottom: 6px;">{{ pl.name }}</div>
+                  <div style="display: flex; align-items: baseline; gap: 3px; margin-bottom: 12px;">
+                    <span style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 28px; color: {{ pl.priceColor }};">{{ pl.price }}</span>
+                    <span style="font-weight: 600; font-size: 13px; color: #8593ab;">/mo</span>
+                  </div>
+                  <sc-for list="{{ pl.features }}" as="feat" hint-placeholder-count="3">
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #5b6b85; margin-bottom: 7px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#006AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      {{ feat }}
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{ pl.selected }}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; background: #006AFF; color: #fff; font-weight: 600; font-size: 13px; padding: 8px; border-radius: 0;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      Selected
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+
+            <!-- Card details -->
+            <div style="background: #f5f8fc; border: 1px solid #e6ebf3; border-radius: 0; padding: 24px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+                <span style="font-weight: 600; font-size: 14px; color: #0b1f44;">Card Details</span>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="background: #1a1f71; color: #fff; font-weight: 600; font-size: 10px; padding: 4px 8px; border-radius: 0; letter-spacing: 0.5px;">VISA</span>
+                  <span style="background: #fff; border: 1px solid #e6ebf3; font-weight: 600; font-size: 10px; padding: 4px 8px; border-radius: 0; color: #eb001b; letter-spacing: 0.5px;">MC</span>
+                  <span style="background: #016fd0; color: #fff; font-weight: 600; font-size: 10px; padding: 4px 8px; border-radius: 0; letter-spacing: 0.5px;">AMEX</span>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div style="grid-column: 1 / -1;">
+                  <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px;">Name on Card</label>
+                  <input class="nc-input" onInput="{{ onCardName }}" placeholder="Jane Doe" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; background: #fff; transition: border-color .15s, box-shadow .15s;">
+                </div>
+                <div style="grid-column: 1 / -1;">
+                  <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px;">Card Number</label>
+                  <input class="nc-input" onInput="{{ onCardNumber }}" placeholder="1234 5678 9012 3456" maxlength="19" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; background: #fff; transition: border-color .15s, box-shadow .15s; letter-spacing: 1px;">
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px;">Expiry</label>
+                  <input class="nc-input" onInput="{{ onExpiry }}" placeholder="MM / YY" maxlength="7" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; background: #fff; transition: border-color .15s, box-shadow .15s;">
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; font-size: 13px; color: #5b6b85; margin-bottom: 7px;">CVV</label>
+                  <input class="nc-input" onInput="{{ onCvv }}" placeholder="123" maxlength="4" style="width: 100%; border: 1.5px solid #dde5f0; border-radius: 0; padding: 12px 14px; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 500; color: #0b1f44; background: #fff; transition: border-color .15s, box-shadow .15s;">
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 12.5px; font-weight: 600; color: #a8b5c9;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a8b5c9" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                Secured with 256-bit SSL encryption
+              </div>
+            </div>
+          </div>
+
+          <!-- Error notice page 2 -->
+          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+            <div style="background: #fff4f0; border: 1.5px solid #ffcbb0; border-radius: 0; padding: 14px 18px; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 14px; color: #b93a00;">
+              <span style="font-size: 20px;">⚠</span> {{ errorMsg }}
+            </div>
+          </sc-if>
+
+          <!-- Back + Submit row -->
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <button onClick="{{ onBackPage }}" style="flex-shrink: 0; border: 1.5px solid #dde5f0; background: #fff; color: #5b6b85; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; font-size: 15px; padding: 17px 22px; border-radius: 0; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+              Back
+            </button>
+            <button onClick="{{ onSubmit }}" style="flex: 1; border: none; background: #006AFF; color: #fff; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; font-size: 17px; padding: 18px; border-radius: 0; cursor: pointer; box-shadow: 0 12px 28px rgba(0,106,255,0.25); letter-spacing: 0.2px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+              Complete &amp; Submit Listing
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
+          <p style="text-align: center; font-size: 13px; color: #a8b5c9; font-weight: 600; margin: 14px 0 0;">Your profile is reviewed and live within 1–2 business days. Cancel anytime.</p>
+
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- SUCCESS STATE -->
+      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #fff; border: 1px solid #e6ebf3; border-radius: 0; box-shadow: 0 20px 50px rgba(11,31,68,0.08); padding: 64px 44px; text-align: center;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(140deg, #006AFF, #002B80); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; box-shadow: 0 14px 30px rgba(0,43,128,0.24);">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h2 style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 30px; font-weight: 900; letter-spacing: -0.8px; margin: 0 0 12px;">You're in the queue!</h2>
+          <p style="font-size: 17px; color: #5b6b85; font-weight: 500; line-height: 1.6; max-width: 420px; margin: 0 auto 32px;">Thanks, <strong style="color: #0b1f44;">{{ submittedName }}</strong>. We'll review <em>{{ submittedPractice }}</em> and have your listing live on the map within 1–2 business days.</p>
+          <a href="./Nationwide Chiropractic.dc.html" style="display: inline-flex; align-items: center; gap: 9px; text-decoration: none; background: #FF6F00; color: #fff; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 600; font-size: 16px; padding: 15px 28px; border-radius: 0; box-shadow: 0 8px 20px rgba(255,111,0,0.28);">Back to the directory</a>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="background: #06163a; color: #c4d0e6; padding: 40px 44px 24px;">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 11px;">
+        <span style="width: 34px; height: 34px; border-radius: 0; background: linear-gradient(140deg, #006AFF, #002B80); display: flex; align-items: center; justify-content: center;">
+          <span style="position: relative; width: 16px; height: 16px; display: block;">
+            <span style="position: absolute; left: 6px; top: 1px; width: 4px; height: 14px; background: #fff; border-radius: 0;"></span>
+            <span style="position: absolute; left: 1px; top: 6px; width: 14px; height: 4px; background: #FF6F00; border-radius: 0;"></span>
+          </span>
+        </span>
+        <span class="nc-brand" style="font-weight: 900; font-size: 16px; color: #fff;">NationwideChiro</span>
+      </div>
+      <div style="display: flex; gap: 24px;">
+        <a class="nc-foot-link" href="./Nationwide Chiropractic.dc.html" style="color: #6b7fa6; text-decoration: none; font-weight: 700; font-size: 13px; transition: color .15s;">Home</a>
+        <a class="nc-foot-link" href="./Nationwide Chiropractic.dc.html#listings" style="color: #6b7fa6; text-decoration: none; font-weight: 700; font-size: 13px; transition: color .15s;">Find a Chiropractor</a>
+        <a class="nc-foot-link" href="#" style="color: #6b7fa6; text-decoration: none; font-weight: 700; font-size: 13px; transition: color .15s;">Privacy Policy</a>
+        <a class="nc-foot-link" href="#" style="color: #6b7fa6; text-decoration: none; font-weight: 700; font-size: 13px; transition: color .15s;">Terms of Service</a>
+      </div>
+      <span style="font-size: 13px; font-weight: 600; color: #6b7fa6;">© 2026 Nationwide Chiropractic Directory</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    form: { firstName:'', lastName:'', title:'', email:'', phone:'', practiceName:'', address:'', city:'', state:'', zip:'', website:'', bio:'' },
+    payment: { cardName:'', cardNumber:'', expiry:'', cvv:'' },
+    selectedSpecialties: new Set(),
+    selectedPlan: 'pro',
+    currentPage: 1,
+    submitted: false,
+    hasError: false,
+    errorMsg: ''
+  };
+
+  planList = [
+    { id:'basic', name:'Basic', price:'$399', popular:false, features:['Map listing', 'Profile page', 'Patient reviews'] },
+    { id:'pro',   name:'Professional', price:'$799', popular:true,  features:['Everything in Basic', 'Priority placement', 'Booking link', 'Analytics dashboard'] },
+    { id:'elite', name:'Elite', price:'$1,099', popular:false, features:['Everything in Pro', 'Featured homepage spot', 'Dedicated support', 'Social promotion'] }
+  ];
+
+  specialtyList = [
+    { id:'spinal',     label:'Spinal Adjustment', icon:'🦴' },
+    { id:'sports',     label:'Sports Injury',      icon:'⚡' },
+    { id:'wellness',   label:'Wellness Care',       icon:'🌿' },
+    { id:'prenatal',   label:'Prenatal / Pediatric',icon:'👶' },
+    { id:'decomp',     label:'Decompression',       icon:'🔬' },
+    { id:'rehab',      label:'Rehabilitation',      icon:'💪' },
+    { id:'neuro',      label:'Neurology',           icon:'🧠' },
+    { id:'nutrition',  label:'Nutrition / Lifestyle',icon:'🥗' },
+    { id:'massage',    label:'Massage Therapy',      icon:'' },
+    { id:'other',      label:'Other',                icon:'' }
+  ];
+
+  states = ['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+  stateNames = {'AL':'Alabama','AK':'Alaska','AZ':'Arizona','AR':'Arkansas','CA':'California','CO':'Colorado','CT':'Connecticut','DE':'Delaware','FL':'Florida','GA':'Georgia','HI':'Hawaii','ID':'Idaho','IL':'Illinois','IN':'Indiana','IA':'Iowa','KS':'Kansas','KY':'Kentucky','LA':'Louisiana','ME':'Maine','MD':'Maryland','MA':'Massachusetts','MI':'Michigan','MN':'Minnesota','MS':'Mississippi','MO':'Missouri','MT':'Montana','NE':'Nebraska','NV':'Nevada','NH':'New Hampshire','NJ':'New Jersey','NM':'New Mexico','NY':'New York','NC':'North Carolina','ND':'North Dakota','OH':'Ohio','OK':'Oklahoma','OR':'Oregon','PA':'Pennsylvania','RI':'Rhode Island','SC':'South Carolina','SD':'South Dakota','TN':'Tennessee','TX':'Texas','UT':'Utah','VT':'Vermont','VA':'Virginia','WA':'Washington','WV':'West Virginia','WI':'Wisconsin','WY':'Wyoming'};
+
+  setField(key, val) {
+    this.setState(s => ({ form: { ...s.form, [key]: val }, hasError: false }));
+  }
+
+  setPayment(key, val) {
+    this.setState(s => ({ payment: { ...s.payment, [key]: val } }));
+  }
+
+  formatCard(v) {
+    return v.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();
+  }
+
+  formatExpiry(v) {
+    const d = v.replace(/\D/g,'').slice(0,4);
+    return d.length > 2 ? d.slice(0,2) + ' / ' + d.slice(2) : d;
+  }
+
+  toggleSpecialty(id) {
+    this.setState(s => {
+      const next = new Set(s.selectedSpecialties);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return { selectedSpecialties: next };
+    });
+  }
+
+  validate() {
+    return null;
+  }
+
+  renderVals() {
+    const f = this.state.form;
+    const sel = this.state.selectedSpecialties;
+    const pg = this.state.currentPage;
+    const step = this.state.submitted ? 3 : pg === 2 ? 2 : 1;
+
+    const mkStep = (num, label, showLine) => {
+      const isDone = num < step || this.state.submitted;
+      const isActive = num === step && !this.state.submitted;
+      return {
+        num: isDone && !isActive ? '✓' : num,
+        label,
+        showLine,
+        bg: isDone ? '#e8f1ff' : isActive ? '#006AFF' : '#fff',
+        color: isDone ? '#006AFF' : isActive ? '#fff' : '#b0baca',
+        borderColor: isDone || isActive ? '#006AFF' : '#dde5f0',
+        labelColor: isDone || isActive ? '#006AFF' : '#b0baca'
+      };
+    };
+
+    return {
+      submitted: this.state.submitted,
+      submittedName: f.firstName + ' ' + f.lastName,
+      submittedPractice: f.practiceName,
+      hasError: this.state.hasError,
+      errorMsg: this.state.errorMsg,
+
+      steps: [
+        mkStep(1, 'Your Info', true),
+        mkStep(2, 'Payment', true),
+        mkStep(3, 'Done', false)
+      ],
+
+      form: f,
+      bioCharCount: (f.bio || '').length,
+
+      onFirstName:    (e) => this.setField('firstName', e.target.value),
+      onLastName:     (e) => this.setField('lastName', e.target.value),
+      onTitle:        (e) => this.setField('title', e.target.value),
+      onEmail:        (e) => this.setField('email', e.target.value),
+      onPhone:        (e) => this.setField('phone', e.target.value),
+      onPracticeName: (e) => this.setField('practiceName', e.target.value),
+      onAddress:      (e) => this.setField('address', e.target.value),
+      onCity:         (e) => this.setField('city', e.target.value),
+      onState:        (e) => this.setField('state', e.target.value),
+      onZip:          (e) => this.setField('zip', e.target.value),
+      onWebsite:      (e) => this.setField('website', e.target.value),
+      onBio:          (e) => this.setField('bio', e.target.value.slice(0, 500)),
+
+      specialties: this.specialtyList.map(sp => ({
+        ...sp,
+        selClass: sel.has(sp.id) ? 'selected' : '',
+        onToggle: () => this.toggleSpecialty(sp.id)
+      })),
+
+      stateOptions: this.states.map(v => ({ val: v, label: this.stateNames[v] + ' (' + v + ')' })),
+
+      currentPage: pg,
+      isPage1: pg === 1,
+      isPage2: pg === 2,
+
+      onNextPage: () => {
+        this.setState({ currentPage: 2, hasError: false });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+      onBackPage: () => {
+        this.setState({ currentPage: 1, hasError: false });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      onSubmit: () => {
+        const err = this.validate();
+        if (err) { this.setState({ hasError: true, errorMsg: err }); return; }
+        this.setState({ submitted: true, hasError: false });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      plans: this.planList.map(pl => ({
+        ...pl,
+        selected: this.state.selectedPlan === pl.id,
+        borderColor: this.state.selectedPlan === pl.id ? '#006AFF' : '#e6ebf3',
+        bg: this.state.selectedPlan === pl.id ? '#f0f6ff' : '#ffffff',
+        priceColor: this.state.selectedPlan === pl.id ? '#006AFF' : '#0b1f44',
+        onSelect: () => this.setState({ selectedPlan: pl.id })
+      })),
+
+      onCardName:   (e) => this.setPayment('cardName', e.target.value),
+      onCardNumber: (e) => this.setPayment('cardNumber', this.formatCard(e.target.value)),
+      onExpiry:     (e) => this.setPayment('expiry', this.formatExpiry(e.target.value)),
+      onCvv:        (e) => this.setPayment('cvv', e.target.value.replace(/\D/g,'').slice(0,4)),
+
+      benefits: [
+        { icon: '📍', label: 'Map pin in your city' },
+        { icon: '🔍', label: 'Searchable by specialty' },
+        { icon: '⭐', label: 'Patient reviews' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

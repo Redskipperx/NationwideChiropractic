@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Typography: local Geist variable font (see @font-face in <style>) -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+
+  /* ===== GEIST TYPOGRAPHY SYSTEM ===== */
+  @font-face {
+    font-family: 'Geist';
+    src: url('./Font/Geist/Geist-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  * { font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+  /* Hierarchy carried by weight, not color. ExtraBold (800) reserved for major headings. */
+  h1 { font-weight: 800 !important; letter-spacing: -0.04em !important; line-height: 0.95 !important; }
+  h2 { font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1.05 !important; }
+  h3 { font-weight: 700 !important; letter-spacing: -0.02em !important; line-height: 1.10 !important; }
+  h4, h5, h6 { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+  p { font-weight: 400 !important; line-height: 1.65 !important; }
+
+  .nc-brand { font-weight: 700 !important; letter-spacing: -0.02em !important; }
+  .nc-link, .nc-foot-link { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+  button { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+  input, select, textarea { font-weight: 400 !important; }
+  input::placeholder, textarea::placeholder { opacity: 0.6; }
+  @keyframes ncpulse {
+    0%   { transform: scale(1);   opacity: .55; }
+    70%  { transform: scale(3.2); opacity: 0; }
+    100% { transform: scale(3.2); opacity: 0; }
+  }
+  .nc-hotspot { cursor: pointer; }
+  .nc-pulse { transform-box: fill-box; transform-origin: center; animation: ncpulse 2.4s ease-out infinite; }
+  .nc-dot { transform-box: fill-box; transform-origin: center; transition: transform .16s ease, fill .16s ease; }
+  .nc-hotspot:hover .nc-dot { transform: scale(1.4); }
+  .nc-state { transition: fill .16s ease; }
+  .nc-link:hover { color: #006AFF !important; }
+  .nc-foot-link:hover { color: #ffffff !important; }
+  .nc-popup-link { color: inherit; text-decoration: none; transition: color .15s; }
+  .nc-popup-link:hover { color: #006AFF; text-decoration: underline; }
+
+  /* ===== Hero integrated map ===== */
+  .nc-hero { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% -10%, #eaf1ff 0%, #f5f8fc 45%, #ffffff 100%); padding: 60px 28px 36px; }
+  .nc-hero-copy { position: relative; z-index: 8; max-width: 1120px; margin: 0 auto; text-align: center; }
+  .nc-map-stage { position: relative; width: min(90vw, 1440px); margin: 34px auto 0; min-height: clamp(480px, 62vh, 690px); }
+  .nc-map-canvas { position: relative; z-index: 1; width: 100%; min-height: clamp(430px, 58vh, 650px);
+    display: flex; align-items: center; justify-content: center; color: #b6c1d6; font-weight: 600;
+    -webkit-mask-image: radial-gradient(135% 130% at 50% 46%, #000 72%, rgba(0,0,0,0.55) 88%, transparent 100%);
+    mask-image: radial-gradient(135% 130% at 50% 46%, #000 72%, rgba(0,0,0,0.55) 88%, transparent 100%); }
+  .nc-map-canvas svg { width: 100%; height: 100%; max-height: 650px; display: block; touch-action: none; }
+  .nc-map-stage:not(.is-active) .nc-map-canvas svg { pointer-events: none; }
+  .nc-map-stage.is-active .nc-map-canvas svg { pointer-events: auto; cursor: grab; }
+  .nc-map-stage.is-active .nc-map-canvas svg:active { cursor: grabbing; }
+  .nc-map-stage.is-active .nc-state:hover { fill: #cfe0fb; cursor: pointer; }
+
+  .nc-map-hint { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); z-index: 3; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.74); backdrop-filter: blur(6px);
+    color: #5b6b85; font-weight: 600; font-size: 13px; letter-spacing: -0.01em; padding: 8px 15px; white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(11,31,68,0.10); transition: opacity .45s ease; }
+  .nc-map-hint .nc-hint-dot { width: 7px; height: 7px; border-radius: 50%; background: #FF6F00; }
+  .nc-map-hint.is-hidden { opacity: 0; }
+  .nc-map-activate { position: absolute; inset: 0; z-index: 2; cursor: pointer; background: transparent; border: 0; width: 100%; }
+  .nc-map-stage.is-active .nc-map-activate { opacity: 0; pointer-events: none; }
+
+  .nc-map-panel { position: absolute; top: 18px; right: 18px; width: 300px; z-index: 5;
+    background: #ffffff; box-shadow: 0 24px 60px rgba(11,31,68,0.20); padding: 22px 22px 24px;
+    display: flex; flex-direction: column; animation: nc-panel-in .35s cubic-bezier(.22,.61,.36,1); }
+  @keyframes nc-panel-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .nc-search-float { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 6;
+    width: min(680px, 92%); background: #ffffff; box-shadow: 0 18px 44px rgba(11,31,68,0.16);
+    padding: 12px; display: flex; gap: 12px; align-items: center; }
+
+  @media (max-width: 900px) {
+    .nc-hero { padding-left: 20px; padding-right: 20px; }
+    .nc-map-stage { width: 100%; min-height: 500px; }
+    .nc-map-panel { width: 264px; top: 12px; right: 12px; padding: 18px 18px 20px; }
+  }
+  @media (max-width: 640px) {
+    .nc-hero { padding: 44px 10px 24px; }
+    .nc-hero-copy { padding: 0 12px; }
+    .nc-map-stage { margin-top: 26px; min-height: 430px; }
+    .nc-map-canvas { min-height: 340px;
+      -webkit-mask-image: radial-gradient(170% 120% at 50% 48%, #000 74%, transparent 100%);
+      mask-image: radial-gradient(170% 120% at 50% 48%, #000 74%, transparent 100%); }
+    .nc-map-hint { top: 4px; font-size: 12px; padding: 7px 12px; }
+    .nc-map-panel { position: absolute; left: 0; right: 0; bottom: 0; top: auto; width: 100%;
+      padding: 20px 20px 22px; box-shadow: 0 -14px 40px rgba(11,31,68,0.22);
+      animation: nc-panel-up .35s cubic-bezier(.22,.61,.36,1); }
+    @keyframes nc-panel-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+    .nc-search-float { width: 96%; bottom: 10px; padding: 9px; gap: 6px; }
+    .nc-search-float input { min-width: 0; font-size: 14px !important; }
+    .nc-search-float button { padding-left: 16px !important; padding-right: 16px !important; }
+  }
+
+  /* ===== Services section ===== */
+  .nc-svc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .nc-svc-card { position: relative; display: block; overflow: hidden; border-radius: 16px; text-decoration: none; aspect-ratio: 4 / 5; background: #0b1f44; box-shadow: 0 6px 18px rgba(11,31,68,0.10); transition: transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s cubic-bezier(.22,.61,.36,1); }
+  .nc-svc-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(11,31,68,0.20); }
+  .nc-svc-img { position: absolute; inset: 0; background-size: cover; background-position: center; filter: saturate(0.85) contrast(1.05); transition: transform .9s cubic-bezier(.22,.61,.36,1); }
+  .nc-svc-card:hover .nc-svc-img { transform: scale(1.05); }
+  .nc-svc-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,22,58,0.05) 0%, rgba(6,22,58,0.30) 48%, rgba(6,22,58,0.88) 100%); }
+  .nc-svc-shade { position: absolute; inset: 0; background: rgba(6,22,58,0.18); opacity: 0; transition: opacity .45s ease; }
+  .nc-svc-card:hover .nc-svc-shade { opacity: 1; }
+  .nc-svc-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 18px 17px; display: flex; flex-direction: column; gap: 6px; }
+  .nc-svc-title { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; line-height: 1.10; color: #ffffff; }
+  .nc-svc-desc { font-size: 12.5px; font-weight: 400; line-height: 1.5; color: rgba(255,255,255,0.82); }
+  .nc-svc-more { margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.01em; color: #ffffff; }
+  .nc-svc-arrow { display: inline-block; margin-left: 5px; transition: transform .35s ease; }
+  .nc-svc-card:hover .nc-svc-arrow { transform: translateX(4px); }
+  .nc-svc-cta { transition: transform .25s ease, box-shadow .25s ease; }
+  .nc-svc-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,106,255,0.38) !important; }
+  @media (max-width: 1024px) { .nc-svc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .nc-svc-grid { grid-template-columns: 1fr; } .nc-svc-card { aspect-ratio: 4 / 3; } }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+</helmet>
+
+<div id="top" style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0b1f44; background: #ffffff; min-height: 100%;">
+
+  <!-- ===== HEADER ===== -->
+  <header style="position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #e6ebf3; display: flex; align-items: center; justify-content: space-between; padding: 14px 44px;">
+    <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;">
+      <span style="width: 42px; height: 42px; border-radius: 0; background: linear-gradient(140deg, #006AFF, #002B80); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,43,128,0.28);">
+        <span style="position: relative; width: 20px; height: 20px; display: block;">
+          <span style="position: absolute; left: 8px; top: 1px; width: 4px; height: 18px; background: #fff; border-radius: 0;"></span>
+          <span style="position: absolute; left: 1px; top: 8px; width: 18px; height: 4px; background: #FF6F00; border-radius: 0;"></span>
+        </span>
+      </span>
+      <span style="display: flex; flex-direction: column; line-height: 1;">
+        <span class="nc-brand" style="font-weight: 900; font-size: 19px; letter-spacing: -0.4px;">Nationwide Chiropractic</span>
+        <span style="font-weight: 600; font-size: 11px; letter-spacing: 2px; color: #8593ab; margin-top: 3px;">U.S. CARE DIRECTORY</span>
+      </span>
+    </a>
+
+    <nav style="display: flex; align-items: center; gap: 30px;">
+      <a class="nc-link" href="#top" style="text-decoration: none; color: #0b1f44; font-weight: 700; font-size: 15px; transition: color .15s;">Home</a>
+      <a class="nc-link" href="#about" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">About</a>
+      <a class="nc-link" href="#resources" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Resources</a>
+      <a class="nc-link" href="#contact" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Contact</a>
+      <a href="./Add Your Practice.dc.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: {{ accent }}; color: #fff; font-weight: 600; font-size: 14px; padding: 11px 20px; border-radius: 0; box-shadow: 0 6px 16px rgba(255,111,0,0.32);">
+        <span style="font-size: 18px; line-height: 0; margin-top: -1px;">+</span> Add Your Practice
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO + MAP ===== -->
+  <section class="nc-hero">
+    <div class="nc-hero-copy">
+      <span style="display: inline-flex; align-items: center; gap: 8px; background: #e2ecff; color: #006AFF; font-weight: 600; font-size: 13px; letter-spacing: 0.3px; padding: 7px 15px; border-radius: 0;">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6F00;"></span>
+        {{ markerCountLabel }}
+      </span>
+      <h1 style="font-size: 52px; line-height: 1.05; font-weight: 900; letter-spacing: -1.4px; margin: 18px 0 0;">Find a trusted chiropractor,<br><span style="color: #006AFF;">anywhere in America.</span></h1>
+      <p style="font-size: 19px; line-height: 1.5; color: #5b6b85; font-weight: 600; max-width: 620px; margin: 18px auto 0;">Explore the nationwide map or search by state, city, or practice name to connect with verified chiropractic care near you.</p>
+    </div>
+
+    <div class="nc-map-stage {{ mapStageClass }}">
+      <div class="nc-map-hint {{ mapHintClass }}"><span class="nc-hint-dot"></span>Click the map to explore practices</div>
+      <button class="nc-map-activate" onClick="{{ activateMap }}" aria-label="Activate interactive practice map"></button>
+      <div ref="{{ setMapRef }}" class="nc-map-canvas">Loading map…</div>
+
+        <sc-if value="{{ hasPopup }}" hint-placeholder-val="{{ false }}">
+          <div class="nc-map-panel">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <div style="display: inline-flex; align-items: center; gap: 6px; background: #eaf1ff; color: #006AFF; font-weight: 600; font-size: 11px; padding: 5px 11px; border-radius: 0; letter-spacing: 0.2px;">{{ popup.specialty }}</div>
+              <button onClick="{{ closePopup }}" style="width: 28px; height: 28px; border: none; background: #eef2f8; color: #5b6b85; border-radius: 0; cursor: pointer; font-size: 16px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center;">×</button>
+            </div>
+            <div style="font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; line-height: 1.10; margin-bottom: 6px;">{{ popup.name }}</div>
+            <div style="display: flex; align-items: center; gap: 6px; color: #5b6b85; font-weight: 600; font-size: 13.5px; margin-bottom: 14px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FF6F00" stroke-width="2.2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+              {{ popup.locLabel }}
+            </div>
+            <div style="height: 1px; background: #eef2f8; margin-bottom: 14px;"></div>
+            <div style="display: flex; flex-direction: column; gap: 11px; margin-bottom: 16px;">
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: #5b6b85;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#006AFF" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"></path></svg>
+                <a class="nc-popup-link" href="{{ popup.phoneHref }}">{{ popup.phone }}</a>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: #5b6b85;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#006AFF" stroke-width="2.2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <a class="nc-popup-link" href="{{ popup.mapsHref }}" target="_blank" rel="noopener noreferrer">{{ popup.address }}</a>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: #5b6b85;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#006AFF" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                {{ popup.hours }}
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: #006AFF;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#006AFF" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"></path></svg>
+                <a class="nc-popup-link" href="{{ popup.websiteHref }}" target="_blank" rel="noopener noreferrer">{{ popup.website }}</a>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 18px;">
+              <span style="color: #FF6F00; font-size: 15px; letter-spacing: 1px;">{{ popup.stars }}</span>
+              <span style="font-weight: 700; font-size: 14px;">{{ popup.ratingStr }}</span>
+              <span style="font-size: 13px; color: #a8b5c9; font-weight: 600;">· {{ popup.reviewCount }} reviews</span>
+            </div>
+            <div style="margin-top: auto; display: flex; flex-direction: column; gap: 9px;">
+              <a href="#listings" style="display: block; text-align: center; background: #006AFF; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 12px; border-radius: 0; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;">View Full Profile</a>
+              <a href="{{ popup.phoneHref }}" style="display: block; text-align: center; background: #fff; border: 1.5px solid #dde5f0; color: #0b1f44; text-decoration: none; font-weight: 600; font-size: 14px; padding: 11px; border-radius: 0;">Call Now</a>
+            </div>
+          </div>
+        </sc-if>
+    <div class="nc-search-float">
+      <div style="flex: 1; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8593ab" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+        <input value="{{ query }}" onInput="{{ onQuery }}" placeholder="Search by state, city, or practice name…" style="flex: 1; border: none; outline: none; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0b1f44; padding: 14px 0;">
+      </div>
+      <button onClick="{{ onSearch }}" style="border: none; background: #006AFF; color: #fff; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; font-size: 16px; padding: 14px 28px; border-radius: 0; cursor: pointer; box-shadow: 0 8px 18px rgba(0,106,255,0.3);">Search</button>
+    </div>
+    </div>
+  </section><section id="listings" ref="{{ setListingsRef }}" style="background: #f5f8fc; padding: 54px 44px 64px;">
+    <div style="max-width: 1120px; margin: 0 auto;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 26px;">
+        <div>
+          <h2 style="font-size: 30px; font-weight: 900; letter-spacing: -0.8px; margin: 0;">{{ resultsTitle }}</h2>
+          <p style="font-size: 15px; color: #5b6b85; font-weight: 600; margin: 6px 0 0;">{{ resultsSub }}</p>
+        </div>
+        <span style="font-weight: 700; font-size: 14px; color: #006AFF; background: #e6efff; padding: 9px 16px; border-radius: 0;">{{ resultCount }} results</span>
+      </div>
+
+      <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px;">
+          <sc-for list="{{ listings }}" as="p" hint-placeholder-count="6">
+            <div onClick="{{ p.onSelect }}" style="position: relative; background: #ffffff; border: 1px solid #e6ebf3; border-radius: 0; padding: 20px; cursor: pointer; overflow: hidden;" style-hover="box-shadow: 0 14px 34px rgba(11,31,68,0.12); border-color: #cdd9ec; transform: translateY(-2px);">
+              <sc-if value="{{ p.active }}" hint-placeholder-val="{{ false }}">
+                <span style="position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: {{ accent }};"></span>
+              </sc-if>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                <div style="display: inline-flex; align-items: center; gap: 6px; background: #eaf1ff; color: #006AFF; font-weight: 600; font-size: 11px; padding: 5px 10px; border-radius: 0;">{{ p.specialty }}</div>
+                <sc-if value="{{ showRatings }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; align-items: center; gap: 5px; white-space: nowrap;">
+                    <span style="color: {{ accent }}; font-size: 13px; letter-spacing: 0.5px;">{{ p.stars }}</span>
+                    <span style="font-weight: 700; font-size: 13px;">{{ p.ratingStr }}</span>
+                  </div>
+                </sc-if>
+              </div>
+              <h3 style="font-size: 19px; font-weight: 900; letter-spacing: -0.4px; margin: 13px 0 4px;">{{ p.name }}</h3>
+              <div style="display: flex; align-items: center; gap: 7px; color: #5b6b85; font-weight: 500; font-size: 14px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF6F00" stroke-width="2.2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+                {{ p.locLabel }}
+              </div>
+              <p style="font-size: 13.5px; color: #8593ab; font-weight: 600; margin: 11px 0 0; line-height: 1.5;">{{ p.address }}</p>
+              <div style="display: flex; gap: 9px; margin-top: 16px; padding-top: 15px; border-top: 1px solid #eef2f8;">
+                <span style="flex: 1; text-align: center; background: #006AFF; color: #fff; font-weight: 600; font-size: 13px; padding: 9px; border-radius: 0;">View profile</span>
+                <span style="flex: 1; text-align: center; background: #fff; border: 1px solid #d7e0ee; color: #0b1f44; font-weight: 600; font-size: 13px; padding: 9px; border-radius: 0;">{{ p.phone }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align: center; padding: 60px 20px; background: #fff; border: 1px dashed #cdd9ec; border-radius: 0;">
+          <div style="font-size: 22px; font-weight: 700; color: #0b1f44; letter-spacing: -0.02em;">No practices found</div>
+          <p style="color: #5b6b85; font-weight: 600; margin: 8px 0 0;">Try a different state or city — or add your own practice to the directory.</p>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" style="background: #ffffff; padding: 68px 44px 78px;">
+    <div style="max-width: 1120px; margin: 0 auto; text-align: center;">
+      <span style="display: inline-block; background: #e2ecff; color: #006AFF; font-weight: 600; font-size: 12px; letter-spacing: 1.2px; padding: 7px 15px; border-radius: 999px;">SERVICES</span>
+      <h2 style="font-size: 36px; font-weight: 900; letter-spacing: -1px; line-height: 1.1; margin: 16px 0 0;">Explore Chiropractic Services</h2>
+      <p style="font-size: 17px; line-height: 1.55; color: #5b6b85; font-weight: 600; max-width: 600px; margin: 14px auto 0;">Browse the most common chiropractic treatments offered by verified chiropractors across the United States.</p>
+    </div>
+
+    <div class="nc-svc-grid" style="max-width: 1120px; margin: 44px auto 0;">
+      <sc-for list="{{ serviceCards }}" as="s" hint-placeholder-count="10">
+        <a class="nc-svc-card" href="{{ s.href }}">
+          <span class="nc-svc-img" style="background-image: url('{{ s.img }}');"></span>
+          <span class="nc-svc-overlay"></span>
+          <span class="nc-svc-shade"></span>
+          <span class="nc-svc-body">
+            <span class="nc-svc-title">{{ s.title }}</span>
+            <span class="nc-svc-desc">{{ s.blurb }}</span>
+            <span class="nc-svc-more">Learn More <span class="nc-svc-arrow">→</span></span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="text-align: center; margin: 48px auto 0;">
+      <a class="nc-svc-cta" href="/services" style="display: inline-block; text-decoration: none; background: #006AFF; color: #fff; font-weight: 600; font-size: 16px; padding: 15px 32px; border-radius: 11px; box-shadow: 0 8px 18px rgba(0,106,255,0.3);">View All Services</a>
+    </div>
+  </section>
+
+  <!-- ===== ADD YOUR PRACTICE CTA ===== -->
+  <section id="add" style="background: linear-gradient(120deg, #006AFF 0%, #002B80 100%); padding: 60px 44px;">
+    <div style="max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap;">
+      <div style="max-width: 560px;">
+        <span style="display: inline-block; background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; font-size: 12px; letter-spacing: 1px; padding: 6px 13px; border-radius: 0;">FOR PROVIDERS</span>
+        <h2 style="color: #fff; font-size: 34px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.1; margin: 16px 0 10px;">Own a practice? Get found by patients nationwide.</h2>
+        <p style="color: #c4d6ff; font-size: 16px; font-weight: 600; line-height: 1.5; margin: 0;">List your clinic on the map in minutes. Free verified profile, patient reviews, and direct booking links.</p>
+      </div>
+      <a href="./Add Your Practice.dc.html" style="display: inline-flex; align-items: center; gap: 9px; text-decoration: none; background: {{ accent }}; color: #fff; font-weight: 600; font-size: 17px; padding: 16px 30px; border-radius: 0; box-shadow: 0 12px 28px rgba(0,0,0,0.25); white-space: nowrap;">
+        <span style="font-size: 21px; line-height: 0;">+</span> Add Your Practice
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact" style="background: #06163a; color: #c4d0e6; padding: 56px 44px 26px;">
+    <div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 40px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 11px; margin-bottom: 16px;">
+          <span style="width: 38px; height: 38px; border-radius: 0; background: linear-gradient(140deg, #006AFF, #002B80); display: flex; align-items: center; justify-content: center;">
+            <span style="position: relative; width: 18px; height: 18px; display: block;">
+              <span style="position: absolute; left: 7px; top: 1px; width: 4px; height: 16px; background: #fff; border-radius: 0;"></span>
+              <span style="position: absolute; left: 1px; top: 7px; width: 16px; height: 4px; background: #FF6F00; border-radius: 0;"></span>
+            </span>
+          </span>
+          <span class="nc-brand" style="font-weight: 900; font-size: 17px; color: #fff;">NationwideChiro</span>
+        </div>
+        <p style="font-size: 13.5px; line-height: 1.6; color: #8ea1c4; font-weight: 600; max-width: 260px; margin: 0 0 18px;">The trusted directory connecting patients with verified chiropractic care across all 50 states.</p>
+        <div style="display: flex; gap: 10px;" id="social">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
+            <a href="#contact" style="width: 38px; height: 38px; border-radius: 0; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; color: #c4d0e6; text-decoration: none; font-weight: 600; font-size: 13px;" style-hover="background: #006AFF; color: #fff;">{{ s }}</a>
+          </sc-for>
+        </div>
+      </div>
+
+      <div id="about">
+        <div style="font-weight: 600; font-size: 13px; letter-spacing: 1.2px; color: #fff; margin-bottom: 16px;">DIRECTORY</div>
+        <sc-for list="{{ footerNav }}" as="f" hint-placeholder-count="5">
+          <a class="nc-foot-link" href="{{ f.href }}" style="display: block; color: #8ea1c4; text-decoration: none; font-weight: 700; font-size: 14px; margin-bottom: 11px; transition: color .15s;">{{ f.label }}</a>
+        </sc-for>
+      </div>
+
+      <div id="resources">
+        <div style="font-weight: 600; font-size: 13px; letter-spacing: 1.2px; color: #fff; margin-bottom: 16px;">CONTACT</div>
+        <div style="font-size: 14px; font-weight: 400; color: #8ea1c4; line-height: 1.5; margin-bottom: 12px;">hello@nationwidechiro.com</div>
+        <div style="font-size: 14px; font-weight: 400; color: #8ea1c4; line-height: 1.5; margin-bottom: 12px;">(800) 555-0142</div>
+        <div style="font-size: 14px; font-weight: 400; color: #8ea1c4; line-height: 1.5;">128 Market Street<br>San Francisco, CA 94105</div>
+      </div>
+
+      <div>
+        <div style="font-weight: 600; font-size: 13px; letter-spacing: 1.2px; color: #fff; margin-bottom: 16px;">STAY UPDATED</div>
+        <p style="font-size: 13.5px; color: #8ea1c4; font-weight: 600; line-height: 1.5; margin: 0 0 14px;">New practices and care tips, monthly. No spam.</p>
+        <div style="display: flex; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 0; padding: 5px; gap: 6px;">
+          <input placeholder="Your email" style="flex: 1; background: transparent; border: none; outline: none; color: #fff; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 14px; padding: 9px 12px;">
+          <button style="border: none; background: {{ accent }}; color: #fff; font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; font-size: 14px; padding: 9px 16px; border-radius: 0; cursor: pointer;">Join</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width: 1120px; margin: 40px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <span style="font-size: 13px; font-weight: 600; color: #6b7fa6;">© 2026 Nationwide Chiropractic Directory. All rights reserved.</span>
+      <div style="display: flex; gap: 24px;">
+        <a class="nc-foot-link" href="#contact" style="color: #6b7fa6; text-decoration: none; font-weight: 700; font-size: 13px;">Privacy Policy</a>
+        <a class="nc-foot-link" href="#contact" style="color: #6b7fa6; text-decoration: none; font-weight: 700; font-size: 13px;">Terms of Service</a>
+        <a class="nc-foot-link" href="#contact" style="color: #6b7fa6; text-decoration: none; font-weight: 700; font-size: 13px;">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 1600}, &quot;accentColor&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#FF6F00&quot;, &quot;options&quot;: [&quot;#FF6F00&quot;, &quot;#006AFF&quot;, &quot;#002B80&quot;, &quot;#1F8A5B&quot;], &quot;tsType&quot;: &quot;string&quot;}, &quot;showRatings&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { query: '', selectedId: null, detectedState: null, detectedStateName: null, locationLoading: true, mapActive: false };
+
+  practices = [
+    { id: 1,  name: 'Align Spine & Wellness',      city: 'New York',      state: 'NY', specialty: 'Spinal Adjustment', rating: 4.9, reviewCount: 214, phone: '(212) 555-0148', address: '210 Park Ave South, New York, NY', website: 'alignspineny.com',      hours: 'Mon–Fri 8am–6pm', lat: 40.7128, lng: -74.0060 },
+    { id: 2,  name: 'Pacific Coast Chiropractic',  city: 'Los Angeles',   state: 'CA', specialty: 'Sports Injury',      rating: 4.8, reviewCount: 187, phone: '(213) 555-0193', address: '845 Wilshire Blvd, Los Angeles, CA', website: 'pacificcoastchiro.com',  hours: 'Mon–Sat 7am–7pm', lat: 34.0522, lng: -118.2437 },
+    { id: 3,  name: 'Lakeshore Chiropractic',      city: 'Chicago',       state: 'IL', specialty: 'Wellness Care',      rating: 4.7, reviewCount: 143, phone: '(312) 555-0176', address: '500 N Michigan Ave, Chicago, IL', website: 'lakeshorechiro.com',    hours: 'Mon–Fri 9am–5pm', lat: 41.8781, lng: -87.6298 },
+    { id: 4,  name: 'Lone Star Spine Center',      city: 'Austin',        state: 'TX', specialty: 'Decompression',      rating: 4.9, reviewCount: 302, phone: '(512) 555-0112', address: '98 Congress Ave, Austin, TX',            website: 'lonestarspine.com',     hours: 'Mon–Fri 8am–6pm', lat: 30.2672, lng: -97.7431 },
+    { id: 5,  name: 'Mile High Chiropractic',      city: 'Denver',        state: 'CO', specialty: 'Prenatal Care',      rating: 4.8, reviewCount: 98,  phone: '(303) 555-0167', address: '1444 Larimer St, Denver, CO',            website: 'milehighchiro.com',     hours: 'Mon–Sat 8am–5pm', lat: 39.7392, lng: -104.9903 },
+    { id: 6,  name: 'Emerald City Spine',          city: 'Seattle',       state: 'WA', specialty: 'Sports Injury',      rating: 4.6, reviewCount: 119, phone: '(206) 555-0139', address: '720 Pine St, Seattle, WA',               website: 'emeraldcityspine.com',  hours: 'Mon–Fri 7am–6pm', lat: 47.6062, lng: -122.3321 },
+    { id: 7,  name: 'Sunshine Chiropractic',       city: 'Miami',         state: 'FL', specialty: 'Wellness Care',      rating: 4.7, reviewCount: 176, phone: '(305) 555-0184', address: '301 Biscayne Blvd, Miami, FL',           website: 'sunshinechiro.com',     hours: 'Mon–Sat 8am–6pm', lat: 25.7617, lng: -80.1918 },
+    { id: 8,  name: 'Peachtree Spine & Joint',     city: 'Atlanta',       state: 'GA', specialty: 'Spinal Adjustment',  rating: 4.9, reviewCount: 261, phone: '(404) 555-0121', address: '1100 Peachtree St, Atlanta, GA',         website: 'peachtreespine.com',   hours: 'Mon–Fri 8am–5pm', lat: 33.7490, lng: -84.3880 },
+    { id: 9,  name: 'Twin Cities Chiropractic',    city: 'Minneapolis',   state: 'MN', specialty: 'Decompression',      rating: 4.8, reviewCount: 134, phone: '(612) 555-0158', address: '80 S 8th St, Minneapolis, MN',           website: 'twincitiesspine.com',  hours: 'Mon–Fri 9am–6pm', lat: 44.9778, lng: -93.2650 },
+    { id: 10, name: 'Desert Wellness Chiropractic',city: 'Phoenix',       state: 'AZ', specialty: 'Prenatal Care',      rating: 4.6, reviewCount: 89,  phone: '(602) 555-0177', address: '2 N Central Ave, Phoenix, AZ',           website: 'desertwellnesschiro.com', hours: 'Mon–Sat 7am–5pm', lat: 33.4484, lng: -112.0740 },
+    { id: 11, name: 'Bay Area Spine Care',         city: 'San Francisco', state: 'CA', specialty: 'Wellness Care',      rating: 4.9, reviewCount: 228, phone: '(415) 555-0190', address: '101 California St, San Francisco, CA',  website: 'bayareaspinecare.com', hours: 'Mon–Fri 8am–6pm', lat: 37.7749, lng: -122.4194 },
+    { id: 12, name: 'Liberty Chiropractic',        city: 'Boston',        state: 'MA', specialty: 'Sports Injury',      rating: 4.7, reviewCount: 155, phone: '(617) 555-0133', address: '60 State St, Boston, MA',                website: 'libertychiro.com',     hours: 'Mon–Fri 9am–5pm', lat: 42.3601, lng: -71.0589 }
+  ];
+
+  services = [
+    { title: 'Upper Cervical Care',    blurb: 'Gentle, precise care for the top of the spine.',           img: 'https://images.unsplash.com/photo-1699523229487-bddb965a3307?auto=format&fit=crop&w=1000&q=70' },
+    { title: 'Spinal Adjustments',     blurb: 'Hands-on alignment to restore motion and ease pain.',      img: 'https://images.unsplash.com/photo-1768507423533-b87b62769758?auto=format&fit=crop&w=1000&q=70' },
+    { title: 'Sports Chiropractic',    blurb: 'Performance-focused treatment for active bodies.',         img: 'https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?auto=format&fit=crop&w=1000&q=70' },
+    { title: 'Sciatica Treatment',     blurb: 'Targeted relief for pain radiating from the lower back.',  img: 'https://images.unsplash.com/photo-1769029271190-36b22f5e6771?auto=format&fit=crop&w=1000&q=70' },
+    { title: 'Neck Pain Relief',       blurb: 'Focused care for tension, stiffness, and strain.',         img: 'https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1000&q=70' },
+    { title: 'Back Pain Treatment',    blurb: 'Proven care for chronic and acute back pain.',             img: 'https://images.unsplash.com/photo-1540205895360-4ad4cffb3aa8?auto=format&fit=crop&w=1000&q=70' },
+    { title: 'Pregnancy Chiropractic', blurb: 'Safe, supportive care through every trimester.',           img: 'https://images.unsplash.com/photo-1457342813143-a1ae27448a82?auto=format&fit=crop&w=1000&q=70' },
+    { title: 'Pediatric Chiropractic', blurb: 'Gentle adjustments designed for growing bodies.',          img: 'https://images.unsplash.com/photo-1632053003385-245d2569568a?auto=format&fit=crop&w=1000&q=70' },
+    { title: 'Auto Accident Recovery', blurb: 'Structured care plans for whiplash and injuries.',         img: 'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1000&q=70' },
+    { title: 'Spinal Decompression',   blurb: 'Non-surgical relief for disc and nerve pressure.',         img: 'https://images.unsplash.com/photo-1650044252595-cacd425982ff?auto=format&fit=crop&w=1000&q=70' }
+  ];
+
+  serviceHref(title) {
+    return '/services/' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+
+  componentDidMount() {
+    this.initMap();
+    this.detectLocation();
+  }
+
+  async detectLocation() {
+    try {
+      const res = await fetch('https://ipapi.co/json/');
+      const data = await res.json();
+      if (data && data.region_code) {
+        this.setState({ detectedState: data.region_code, detectedStateName: data.region, locationLoading: false });
+      } else {
+        this.setState({ locationLoading: false });
+      }
+    } catch (e) {
+      this.setState({ locationLoading: false });
+    }
+  }
+  componentDidUpdate() { this.refreshMarkers(); }
+
+  waitFor(test) {
+    return new Promise((resolve) => {
+      if (test()) return resolve(true);
+      const t = setInterval(() => { if (test()) { clearInterval(t); resolve(true); } }, 60);
+      setTimeout(() => { clearInterval(t); resolve(false); }, 9000);
+    });
+  }
+
+  async initMap() {
+    const ok = await this.waitFor(() => window.d3 && window.topojson);
+    if (!ok || !this.mapEl || this._built) return;
+    const d3 = window.d3, topojson = window.topojson;
+    let us;
+    try {
+      us = await fetch('https://cdn.jsdelivr.net/npm/us-atlas@3/states-albers-10m.json').then(r => r.json());
+    } catch (e) { return; }
+    this._built = true;
+    const accent = this.props.accentColor || '#FF6F00';
+    const states = topojson.feature(us, us.objects.states);
+    const path = d3.geoPath();
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 975 610');
+    svg.setAttribute('width', '100%');
+    svg.style.height = 'auto';
+    svg.style.display = 'block';
+
+    const viewport = document.createElementNS(NS, 'g');
+    viewport.setAttribute('class', 'nc-map-viewport');
+    svg.appendChild(viewport);
+
+    states.features.forEach((f) => {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', path(f));
+      p.setAttribute('fill', '#dde8fb');
+      p.setAttribute('stroke', '#ffffff');
+      p.setAttribute('stroke-width', '1.1');
+      p.setAttribute('class', 'nc-state');
+      viewport.appendChild(p);
+    });
+
+    const proj = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
+    this._proj = proj;
+    this._markers = [];
+    this.practices.forEach((pr) => {
+      const xy = proj([pr.lng, pr.lat]);
+      if (!xy) return;
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'nc-hotspot');
+      g.setAttribute('transform', `translate(${xy[0]},${xy[1]})`);
+      const pulse = document.createElementNS(NS, 'circle');
+      pulse.setAttribute('r', '6'); pulse.setAttribute('fill', accent); pulse.setAttribute('class', 'nc-pulse');
+      const dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('r', '6'); dot.setAttribute('fill', accent); dot.setAttribute('stroke', '#fff'); dot.setAttribute('stroke-width', '2.2'); dot.setAttribute('class', 'nc-dot');
+      const hit = document.createElementNS(NS, 'circle');
+      hit.setAttribute('r', '15'); hit.setAttribute('fill', 'transparent');
+      g.appendChild(pulse); g.appendChild(dot); g.appendChild(hit);
+      g.addEventListener('click', (event) => { event.stopPropagation(); if (this.state.mapActive) this.selectPractice(pr.id); });
+      viewport.appendChild(g);
+      this._markers.push({ p: pr, dot, pulse, g });
+    });
+
+    this.mapEl.innerHTML = '';
+    this.mapEl.style.minHeight = '0';
+    this.mapEl.appendChild(svg);
+    this._svg = svg;
+    this._viewport = viewport;
+    this._zoom = d3.zoom().scaleExtent([1, 3.2]).translateExtent([[0, 0], [975, 610]]).extent([[0, 0], [975, 610]])
+      .filter((event) => this.state.mapActive && event.button !== 2)
+      .on('zoom', (event) => viewport.setAttribute('transform', event.transform));
+    this.refreshMarkers();
+    this.forceUpdate();
+  }
+
+  filterList(q, detectedState) {
+    const s = (q || '').trim().toLowerCase();
+    if (s) {
+      return this.practices.filter((p) =>
+        (p.name + ' ' + p.city + ' ' + p.state + ' ' + p.specialty).toLowerCase().includes(s));
+    }
+    if (detectedState) {
+      const local = this.practices.filter((p) => p.state === detectedState);
+      return local.length > 0 ? local : this.practices;
+    }
+    return this.practices;
+  }
+
+  refreshMarkers() {
+    if (!this._markers) return;
+    const accent = this.props.accentColor || '#FF6F00';
+    const ids = new Set(this.filterList(this.state.query).map((p) => p.id));
+    this._markers.forEach((m) => {
+      const inF = ids.has(m.p.id);
+      const sel = m.p.id === this.state.selectedId;
+      m.g.style.opacity = inF ? '1' : '0.2';
+      m.g.style.pointerEvents = inF ? 'auto' : 'none';
+      m.dot.setAttribute('fill', sel ? '#006AFF' : accent);
+      m.dot.setAttribute('r', sel ? '8.5' : '6');
+      m.pulse.setAttribute('fill', sel ? '#006AFF' : accent);
+      m.pulse.style.display = (inF || sel) ? '' : 'none';
+    });
+  }
+
+  scrollToListings() {
+    const el = this.listingsEl;
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 86;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+
+  selectPractice(id) {
+    this.setState({ selectedId: id });
+  }
+
+  activateMap() {
+    if (this.state.mapActive) return;
+    this.setState({ mapActive: true }, () => {
+      if (this._svg && this._zoom) window.d3.select(this._svg).call(this._zoom);
+    });
+  }
+
+  stars(r) {
+    const full = Math.round(r);
+    return '★★★★★'.slice(0, full) + '☆☆☆☆☆'.slice(0, 5 - full);
+  }
+
+  renderVals() {
+    const accent = this.props.accentColor || '#FF6F00';
+    const showRatings = this.props.showRatings !== false;
+    const q = this.state.query;
+    const mapActive = this.state.mapActive;
+    const { detectedState, detectedStateName, locationLoading } = this.state;
+    const filtered = this.filterList(q, detectedState);
+
+    const listings = filtered.map((p) => ({
+      ...p,
+      locLabel: p.city + ', ' + p.state,
+      stars: this.stars(p.rating),
+      ratingStr: p.rating.toFixed(1),
+      active: p.id === this.state.selectedId,
+      onSelect: () => this.selectPractice(p.id)
+    }));
+
+    const sel = this.practices.find((p) => p.id === this.state.selectedId) || null;
+    let popup = null, hasPopup = false;
+    if (sel) {
+      popup = {
+        ...sel,
+        locLabel: sel.city + ', ' + sel.state,
+        stars: this.stars(sel.rating),
+        ratingStr: sel.rating.toFixed(1),
+        phoneHref: 'tel:' + sel.phone.replace(/[^\d+]/g, ''),
+        websiteHref: 'https://' + sel.website.replace(/^https?:\/\//, ''),
+        mapsHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sel.address)
+      };
+      hasPopup = true;
+    }
+
+    const mkChip = (label, term) => ({ label, onClick: () => { this.setState({ query: term, selectedId: null }); this.scrollToListings(); } });
+    const chips = [ mkChip('California', 'CA'), mkChip('Texas', 'TX'), mkChip('New York', 'NY'), mkChip('Florida', 'FL'), mkChip('Sports Injury', 'Sports Injury') ];
+
+    const trimmed = (q || '').trim();
+    const resultsTitle = trimmed ? `Results for “${trimmed}”` : 'Featured practices';
+    const resultsSub = trimmed ? 'Matching chiropractors from the directory.' : 'Top-rated chiropractic clinics across the country.';
+
+    return {
+      accent,
+      showRatings,
+      query: q,
+      onQuery: (e) => this.setState({ query: e.target.value, selectedId: null }),
+      onSearch: () => this.scrollToListings(),
+      setMapRef: (el) => { if (el) this.mapEl = el; },
+      mapStageClass: mapActive ? 'is-active' : '',
+      mapHintClass: mapActive ? 'is-hidden' : '',
+      activateMap: () => this.activateMap(),
+      setListingsRef: (el) => { if (el) this.listingsEl = el; },
+      listings,
+      serviceCards: this.services.map((s) => ({ ...s, href: this.serviceHref(s.title) })),
+      resultCount: filtered.length,
+      hasResults: filtered.length > 0,
+      noResults: filtered.length === 0,
+      resultsTitle,
+      resultsSub,
+      markerCountLabel: this.practices.length + ' verified practices nationwide',
+      chips,
+      popup,
+      hasPopup,
+      closePopup: () => this.setState({ selectedId: null }),
+      socials: ['f', 'in', 'X', 'IG'],
+      footerNav: [
+        { label: 'Home', href: '#top' },
+        { label: 'Find a Chiropractor', href: '#listings' },
+        { label: 'Add Your Practice', href: '#add' },
+        { label: 'About', href: '#about' },
+        { label: 'Resources', href: '#resources' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
