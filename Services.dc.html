@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+
+  @font-face {
+    font-family: 'Geist';
+    src: url('./Font/Geist/Geist-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  * { font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+  h1 { font-weight: 800 !important; letter-spacing: -0.04em !important; line-height: 0.95 !important; }
+  h2 { font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1.05 !important; }
+  h3 { font-weight: 700 !important; letter-spacing: -0.02em !important; line-height: 1.10 !important; }
+  h4, h5, h6 { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+  p { font-weight: 400 !important; line-height: 1.65 !important; }
+  .nc-brand { font-weight: 700 !important; letter-spacing: -0.02em !important; }
+  .nc-link, .nc-foot-link { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+  button { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+  input { font-weight: 400 !important; }
+  input::placeholder { opacity: 0.6; }
+  .nc-link:hover { color: #006AFF !important; }
+  .nc-foot-link:hover { color: #ffffff !important; }
+
+  /* ===== Hero ===== */
+  .svc-hero { background: radial-gradient(120% 90% at 50% -10%, #eaf1ff 0%, #f5f8fc 45%, #ffffff 100%); padding: 68px 28px 44px; text-align: center; }
+  .svc-hero-inner { max-width: 800px; margin: 0 auto; }
+  .svc-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: #e2ecff; color: #006AFF; font-weight: 600; font-size: 12px; letter-spacing: 1.6px; padding: 7px 15px; }
+  .svc-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #FF6F00; }
+  .svc-hero h1 { font-size: clamp(34px, 5vw, 52px); margin: 18px 0 0; color: #0b1f44; }
+  .svc-hero p { font-size: 18px; color: #5b6b85; max-width: 640px; margin: 16px auto 0; }
+
+  /* ===== Sticky sub-nav (search + navigation) ===== */
+  .svc-subnav { position: sticky; top: 69px; z-index: 55; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-top: 1px solid #eef2f8; border-bottom: 1px solid #e6ebf3; }
+  .svc-subnav-inner { max-width: 1200px; margin: 0 auto; padding: 12px 28px; display: flex; align-items: center; gap: 18px; }
+  .svc-search { position: relative; flex: 0 0 320px; }
+  .svc-search-box { display: flex; align-items: center; gap: 10px; background: #f5f8fc; border: 1px solid #e6ebf3; padding: 10px 14px; }
+  .svc-search-box input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 15px; color: #0b1f44; }
+  .svc-results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #fff; border: 1px solid #e6ebf3; box-shadow: 0 18px 44px rgba(11,31,68,0.16); z-index: 60; max-height: 340px; overflow-y: auto; }
+  .svc-result { display: block; width: 100%; text-align: left; border: none; background: transparent; padding: 12px 14px; cursor: pointer; border-bottom: 1px solid #f2f5fa; }
+  .svc-result:hover { background: #f5f8fc; }
+  .svc-result-title { display: block; font-weight: 600; font-size: 14px; color: #0b1f44; }
+  .svc-result-sub { display: block; font-size: 12px; color: #8593ab; margin-top: 2px; }
+  .svc-nav { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .svc-nav::-webkit-scrollbar { display: none; }
+  .svc-nav-item { white-space: nowrap; border: 1px solid #e6ebf3; background: #fff; color: #5b6b85; font-weight: 600; font-size: 13px; letter-spacing: -0.01em; padding: 8px 14px; cursor: pointer; transition: color .15s, background .15s, border-color .15s; }
+  .svc-nav-item:hover { color: #0b1f44; border-color: #cdd9ec; }
+  .svc-nav-item.is-active { background: #006AFF; color: #fff; border-color: #006AFF; }
+
+  /* ===== Service block ===== */
+  .svc-block { border-top: 1px solid #eef2f8; scroll-margin-top: 150px; }
+  .svc-block.is-reverse { background: #f7f9fd; }
+  .svc-block.is-highlight { animation: svcHi 1.6s ease-out; }
+  @keyframes svcHi {
+    0%   { box-shadow: inset 0 0 0 0 rgba(0,106,255,0); background: transparent; }
+    12%  { box-shadow: inset 5px 0 0 0 #006AFF; background: #eaf2ff; }
+    100% { box-shadow: inset 0 0 0 0 rgba(0,106,255,0); }
+  }
+  .svc-block.is-reverse.is-highlight { animation: svcHiAlt 1.6s ease-out; }
+  @keyframes svcHiAlt {
+    0%   { box-shadow: inset 0 0 0 0 rgba(0,106,255,0); }
+    12%  { box-shadow: inset 5px 0 0 0 #006AFF; background: #e6effb; }
+    100% { box-shadow: inset 0 0 0 0 rgba(0,106,255,0); background: #f7f9fd; }
+  }
+  .svc-section { max-width: 1160px; margin: 0 auto; padding: 74px 28px 40px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 56px; align-items: start; }
+  .svc-block.is-reverse .svc-media { order: 2; }
+  .svc-media { position: sticky; top: 158px; }
+  .svc-media-img { width: 100%; aspect-ratio: 5 / 4; background-size: cover; background-position: center; filter: saturate(0.92) contrast(1.03); box-shadow: 0 24px 60px rgba(11,31,68,0.16); }
+  .svc-tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; color: #006AFF; margin-bottom: 10px; }
+  .svc-content h2 { font-size: clamp(26px, 3.2vw, 34px); margin: 0; color: #0b1f44; }
+  .svc-lead { font-size: 17px; color: #0b1f44; font-weight: 500; margin: 14px 0 0; line-height: 1.6; }
+  .svc-content p { color: #5b6b85; font-size: 15px; margin: 12px 0 0; }
+  .svc-content p.svc-lead { color: #0b1f44; }
+
+  .svc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
+  .svc-info h4, .svc-process h4, .svc-who h4, .svc-faq h4 { font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: #0b1f44; margin: 0 0 12px; }
+  .svc-ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+  .svc-ul li { position: relative; padding-left: 20px; font-size: 14px; color: #5b6b85; line-height: 1.5; }
+  .svc-ul li::before { content: ''; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; background: #FF6F00; }
+  .svc-ul-check li { padding-left: 24px; }
+  .svc-ul-check li::before { content: '✓'; color: #1F8A5B; background: transparent; top: 0; left: 0; width: auto; height: auto; font-size: 13px; font-weight: 800; }
+
+  .svc-process { margin-top: 26px; }
+  .svc-ol { counter-reset: step; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 11px; }
+  .svc-ol li { counter-increment: step; position: relative; padding-left: 38px; font-size: 14px; color: #5b6b85; line-height: 1.5; min-height: 24px; display: flex; align-items: center; }
+  .svc-ol li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 25px; height: 25px; background: #eaf1ff; color: #006AFF; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+
+  .svc-who { margin-top: 26px; }
+  .svc-who p { margin-top: 0; }
+
+  .svc-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .svc-meta-item { border: 1px solid #e6ebf3; padding: 14px 15px; background: #fff; }
+  .svc-meta-label { display: block; font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: #8593ab; font-weight: 600; }
+  .svc-meta-val { display: block; font-size: 15px; font-weight: 600; color: #0b1f44; margin-top: 7px; line-height: 1.3; }
+
+  .svc-faq { margin-top: 30px; }
+  .svc-faq-item { border-top: 1px solid #eef2f8; padding: 15px 0; }
+  .svc-faq-q { font-weight: 600; font-size: 15px; color: #0b1f44; }
+  .svc-faq-a { font-size: 14px; color: #5b6b85; margin-top: 7px; line-height: 1.6; }
+
+  /* ===== Related providers ===== */
+  .svc-providers { max-width: 1160px; margin: 0 auto; padding: 8px 28px 78px; }
+  .svc-prov-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .svc-prov-head h3 { font-size: 22px; margin: 0; color: #0b1f44; }
+  .svc-prov-sub { font-size: 14px; color: #8593ab; font-weight: 500; }
+  .provider-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .provider-card { border: 1px solid #e6ebf3; background: #fff; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s, border-color .2s; }
+  .provider-card:hover { box-shadow: 0 18px 40px rgba(11,31,68,0.12); border-color: #cdd9ec; transform: translateY(-2px); }
+  .provider-img { position: relative; width: 100%; aspect-ratio: 16 / 10; background-size: cover; background-position: center; }
+  .provider-verified { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 5px; background: #1F8A5B; color: #fff; font-size: 11px; font-weight: 600; padding: 4px 9px; }
+  .provider-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .provider-row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .provider-badge { background: #eaf1ff; color: #006AFF; font-weight: 600; font-size: 11px; padding: 4px 9px; }
+  .provider-rating { display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 13px; white-space: nowrap; color: #0b1f44; }
+  .provider-stars { color: #FF6F00; font-size: 12px; letter-spacing: 0.5px; }
+  .provider-name { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; color: #0b1f44; }
+  .provider-loc { display: flex; align-items: center; gap: 6px; color: #5b6b85; font-weight: 500; font-size: 13px; }
+  .provider-reviews { font-size: 12px; color: #a8b5c9; }
+  .provider-actions { display: flex; gap: 8px; margin-top: 6px; }
+  .provider-phone { flex: 1; text-align: center; border: 1px solid #d7e0ee; color: #0b1f44; font-weight: 600; font-size: 13px; padding: 9px; text-decoration: none; }
+  .provider-phone:hover { border-color: #006AFF; color: #006AFF; }
+  .provider-view { flex: 1; text-align: center; background: #006AFF; color: #fff; font-weight: 600; font-size: 13px; padding: 9px; text-decoration: none; }
+  .provider-view:hover { background: #0057d6; }
+
+  /* ===== Bottom CTA ===== */
+  .svc-cta { background: linear-gradient(120deg, #006AFF 0%, #002B80 100%); padding: 76px 28px; text-align: center; }
+  .svc-cta h2 { color: #fff; font-size: clamp(28px, 3.4vw, 36px); margin: 0; }
+  .svc-cta p { color: #c4d6ff; font-size: 16px; max-width: 600px; margin: 14px auto 0; }
+  .svc-cta-actions { display: flex; gap: 14px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+  .svc-cta-primary { background: #FF6F00; color: #fff; font-weight: 600; font-size: 16px; padding: 15px 30px; text-decoration: none; box-shadow: 0 12px 28px rgba(0,0,0,0.22); }
+  .svc-cta-secondary { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.4); font-weight: 600; font-size: 16px; padding: 15px 30px; text-decoration: none; }
+  .svc-cta-secondary:hover { background: rgba(255,255,255,0.2); }
+
+  @media (max-width: 1024px) {
+    .provider-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .svc-subnav { top: 61px; }
+    .svc-subnav-inner { flex-direction: column; align-items: stretch; gap: 10px; }
+    .svc-search { flex: none; }
+    .svc-section { grid-template-columns: 1fr; gap: 26px; padding: 46px 22px 26px; }
+    .svc-block.is-reverse .svc-media { order: 0; }
+    .svc-media { position: static; top: auto; }
+    .svc-cols { grid-template-columns: 1fr; gap: 22px; }
+    .svc-meta { grid-template-columns: 1fr; }
+    .svc-providers { padding: 4px 22px 56px; }
+  }
+  @media (max-width: 560px) {
+    .provider-grid { grid-template-columns: 1fr; }
+  }
+  /* Collapse the primary nav on small screens so it never forces horizontal overflow */
+  @media (max-width: 760px) {
+    header { padding: 12px 18px !important; gap: 14px !important; }
+    header nav { gap: 12px !important; }
+    header .nc-link { display: none !important; }
+    header .nc-link.nc-nav-services { display: inline-block !important; }
+    header .nc-brand { font-size: 15px !important; }
+    header .nc-brand + span { display: none !important; }
+    header nav a:not(.nc-link) { white-space: nowrap !important; font-size: 13px !important; padding: 9px 14px !important; }
+    .svc-foot-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+  }
+</style>
+</helmet>
+
+<div id="top" style="font-family: 'Geist', system-ui, sans-serif; color: #0b1f44; background: #ffffff; min-height: 100%;">
+
+  <!-- ===== HEADER ===== -->
+  <header ref="{{ setHeaderRef }}" style="position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #e6ebf3; display: flex; align-items: center; justify-content: space-between; padding: 14px 44px;">
+    <a href="./Nationwide Chiropractic.dc.html#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;">
+      <span style="width: 42px; height: 42px; background: linear-gradient(140deg, #006AFF, #002B80); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,43,128,0.28);">
+        <span style="position: relative; width: 20px; height: 20px; display: block;">
+          <span style="position: absolute; left: 8px; top: 1px; width: 4px; height: 18px; background: #fff;"></span>
+          <span style="position: absolute; left: 1px; top: 8px; width: 18px; height: 4px; background: #FF6F00;"></span>
+        </span>
+      </span>
+      <span style="display: flex; flex-direction: column; line-height: 1;">
+        <span class="nc-brand" style="font-weight: 900; font-size: 19px; letter-spacing: -0.4px;">Nationwide Chiropractic</span>
+        <span style="font-weight: 600; font-size: 11px; letter-spacing: 2px; color: #8593ab; margin-top: 3px;">U.S. CARE DIRECTORY</span>
+      </span>
+    </a>
+
+    <nav style="display: flex; align-items: center; gap: 30px;">
+      <a class="nc-link" href="./Nationwide Chiropractic.dc.html#top" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Home</a>
+      <a class="nc-link nc-nav-services" href="#top" style="text-decoration: none; color: #0b1f44; font-weight: 700; font-size: 15px; transition: color .15s;">Services</a>
+      <a class="nc-link" href="./Nationwide Chiropractic.dc.html#about" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">About</a>
+      <a class="nc-link" href="./Nationwide Chiropractic.dc.html#resources" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Resources</a>
+      <a class="nc-link" href="./Nationwide Chiropractic.dc.html#contact" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Contact</a>
+      <a href="./Add Your Practice.dc.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: #FF6F00; color: #fff; font-weight: 600; font-size: 14px; padding: 11px 20px; box-shadow: 0 6px 16px rgba(255,111,0,0.32);">
+        <span style="font-size: 18px; line-height: 0; margin-top: -1px;">+</span> Add Your Practice
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="svc-hero">
+    <div class="svc-hero-inner">
+      <span class="svc-eyebrow"><span class="dot"></span>SERVICES</span>
+      <h1>Explore Chiropractic Treatments</h1>
+      <p>Learn about common chiropractic treatments, what conditions they address, and find verified chiropractors who specialize in each service.</p>
+    </div>
+  </section>
+
+  <!-- ===== STICKY SEARCH + NAVIGATION ===== -->
+  <div class="svc-subnav" ref="{{ setSubnavRef }}">
+    <div class="svc-subnav-inner">
+      <div class="svc-search">
+        <div class="svc-search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8593ab" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input value="{{ query }}" onInput="{{ onSearch }}" placeholder="Search treatments or symptoms…">
+        </div>
+        <sc-if value="{{ showResults }}" hint-placeholder-val="{{ false }}">
+          <div class="svc-results">
+            <sc-for list="{{ searchResults }}" as="r" hint-placeholder-count="3">
+              <button class="svc-result" onClick="{{ r.onSelect }}">
+                <span class="svc-result-title">{{ r.title }}</span>
+                <span class="svc-result-sub">{{ r.sub }}</span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+              <div class="svc-result" style="cursor: default;"><span class="svc-result-sub">No treatments match your search.</span></div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+      <div class="svc-nav">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="10">
+          <button class="svc-nav-item {{ n.activeClass }}" onClick="{{ n.onClick }}">{{ n.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SERVICE SECTIONS (generated from data) ===== -->
+  <main>
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
+      <div class="svc-block {{ s.rowClass }}" id="{{ s.slug }}">
+        <div class="svc-section">
+          <div class="svc-media"><div class="svc-media-img" style="{{ s.imgStyle }}"></div></div>
+          <div class="svc-content">
+            <span class="svc-tag">TREATMENT</span>
+            <h2>{{ s.title }}</h2>
+            <p class="svc-lead">{{ s.intro }}</p>
+            <sc-for list="{{ s.paragraphs }}" as="para" hint-placeholder-count="2"><p>{{ para }}</p></sc-for>
+
+            <div class="svc-cols">
+              <div class="svc-info">
+                <h4>Common Conditions Treated</h4>
+                <ul class="svc-ul"><sc-for list="{{ s.conditions }}" as="c" hint-placeholder-count="5"><li>{{ c }}</li></sc-for></ul>
+              </div>
+              <div class="svc-info">
+                <h4>Key Benefits</h4>
+                <ul class="svc-ul svc-ul-check"><sc-for list="{{ s.benefits }}" as="b" hint-placeholder-count="4"><li>{{ b }}</li></sc-for></ul>
+              </div>
+            </div>
+
+            <div class="svc-process">
+              <h4>Typical Treatment Process</h4>
+              <ol class="svc-ol"><sc-for list="{{ s.process }}" as="step" hint-placeholder-count="4"><li>{{ step }}</li></sc-for></ol>
+            </div>
+
+            <div class="svc-who">
+              <h4>Who May Benefit</h4>
+              <p>{{ s.whoBenefits }}</p>
+            </div>
+
+            <div class="svc-meta">
+              <div class="svc-meta-item"><span class="svc-meta-label">Typical Visit Length</span><span class="svc-meta-val">{{ s.visitLength }}</span></div>
+              <div class="svc-meta-item"><span class="svc-meta-label">Suggested Frequency</span><span class="svc-meta-val">{{ s.frequency }}</span></div>
+              <div class="svc-meta-item"><span class="svc-meta-label">Insurance Coverage</span><span class="svc-meta-val">{{ s.insurance }}</span></div>
+            </div>
+
+            <div class="svc-faq">
+              <h4>Frequently Asked Questions</h4>
+              <sc-for list="{{ s.faq }}" as="f" hint-placeholder-count="3">
+                <div class="svc-faq-item"><div class="svc-faq-q">{{ f.q }}</div><div class="svc-faq-a">{{ f.a }}</div></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div class="svc-providers">
+          <div class="svc-prov-head">
+            <h3>Chiropractors Offering This Service</h3>
+            <span class="svc-prov-sub">Verified practices that provide {{ s.title }}</span>
+          </div>
+          <div class="provider-grid">
+            <sc-for list="{{ s.providers }}" as="pr" hint-placeholder-count="3">
+              <div class="provider-card">
+                <div class="provider-img" style="{{ pr.imgStyle }}"><span class="provider-verified">✓ Verified</span></div>
+                <div class="provider-body">
+                  <div class="provider-row1">
+                    <span class="provider-badge">{{ pr.specialtyLabel }}</span>
+                    <span class="provider-rating"><span class="provider-stars">{{ pr.stars }}</span>{{ pr.ratingStr }}</span>
+                  </div>
+                  <div class="provider-name">{{ pr.name }}</div>
+                  <div class="provider-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF6F00" stroke-width="2.2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>{{ pr.locLabel }}</div>
+                  <div class="provider-reviews">{{ pr.reviewCount }} verified reviews</div>
+                  <div class="provider-actions">
+                    <a class="provider-phone" href="{{ pr.phoneHref }}">{{ pr.phone }}</a>
+                    <a class="provider-view" href="{{ pr.profileHref }}">View Profile</a>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </main>
+
+  <!-- ===== BOTTOM CTA ===== -->
+  <section class="svc-cta">
+    <h2>Ready to Find a Chiropractor Near You?</h2>
+    <p>Browse verified chiropractors across the United States who provide the treatment you're looking for.</p>
+    <div class="svc-cta-actions">
+      <a class="svc-cta-primary" href="./Nationwide Chiropractic.dc.html#listings">Browse Directory</a>
+      <a class="svc-cta-secondary" href="./Nationwide Chiropractic.dc.html#top">Search by State</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="background: #06163a; color: #c4d0e6; padding: 56px 44px 26px;">
+    <div class="svc-foot-grid" style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 11px; margin-bottom: 16px;">
+          <span style="width: 38px; height: 38px; background: linear-gradient(140deg, #006AFF, #002B80); display: flex; align-items: center; justify-content: center;">
+            <span style="position: relative; width: 18px; height: 18px; display: block;">
+              <span style="position: absolute; left: 7px; top: 1px; width: 4px; height: 16px; background: #fff;"></span>
+              <span style="position: absolute; left: 1px; top: 7px; width: 16px; height: 4px; background: #FF6F00;"></span>
+            </span>
+          </span>
+          <span class="nc-brand" style="font-weight: 900; font-size: 17px; color: #fff;">NationwideChiro</span>
+        </div>
+        <p style="font-size: 13.5px; line-height: 1.6; color: #8ea1c4; font-weight: 600; max-width: 300px; margin: 0;">Learn about chiropractic treatments and connect with verified providers across all 50 states.</p>
+      </div>
+      <div>
+        <div style="font-weight: 900; font-size: 13px; letter-spacing: 1.4px; color: #fff; margin-bottom: 16px;">EXPLORE</div>
+        <a class="nc-foot-link" href="./Nationwide Chiropractic.dc.html#top" style="display: block; color: #8ea1c4; text-decoration: none; font-weight: 700; font-size: 14px; margin-bottom: 11px; transition: color .15s;">Home</a>
+        <a class="nc-foot-link" href="#top" style="display: block; color: #8ea1c4; text-decoration: none; font-weight: 700; font-size: 14px; margin-bottom: 11px; transition: color .15s;">Services</a>
+        <a class="nc-foot-link" href="./Nationwide Chiropractic.dc.html#listings" style="display: block; color: #8ea1c4; text-decoration: none; font-weight: 700; font-size: 14px; margin-bottom: 11px; transition: color .15s;">Find a Chiropractor</a>
+        <a class="nc-foot-link" href="./Add Your Practice.dc.html" style="display: block; color: #8ea1c4; text-decoration: none; font-weight: 700; font-size: 14px; transition: color .15s;">Add Your Practice</a>
+      </div>
+      <div>
+        <div style="font-weight: 900; font-size: 13px; letter-spacing: 1.4px; color: #fff; margin-bottom: 16px;">CONTACT</div>
+        <div style="font-size: 14px; font-weight: 700; color: #8ea1c4; line-height: 1.5; margin-bottom: 12px;">hello@nationwidechiro.com</div>
+        <div style="font-size: 14px; font-weight: 700; color: #8ea1c4; line-height: 1.5; margin-bottom: 12px;">(800) 555-0142</div>
+        <div style="font-size: 14px; font-weight: 700; color: #8ea1c4; line-height: 1.5;">128 Market Street<br>San Francisco, CA 94105</div>
+      </div>
+    </div>
+    <div style="max-width: 1120px; margin: 40px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <span style="font-size: 13px; font-weight: 600; color: #6b7fa6;">© 2026 Nationwide Chiropractic Directory. All rights reserved.</span>
+      <span style="font-size: 12.5px; font-weight: 500; color: #52678f; max-width: 620px;">This page is for general educational purposes only and is not medical advice. Consult a licensed chiropractor about your specific needs.</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { query: '', activeSlug: 'upper-cervical-care', highlightSlug: null };
+
+  img(id, w) { return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&q=70'; }
+
+  services = [
+    {
+      title: 'Upper Cervical Care', slug: 'upper-cervical-care', navLabel: 'Upper Cervical', imageId: '1699523229487-bddb965a3307',
+      intro: 'Upper cervical care is a precise, gentle approach that focuses on the top two vertebrae of the spine, where the head meets the neck.',
+      paragraphs: [
+        'The upper cervical region surrounds the pathways that connect the brain to the rest of the body. Even small misalignments in this area can influence posture, balance, and how the nervous system communicates.',
+        'Practitioners use detailed analysis, and often imaging, to deliver low-force corrections rather than forceful manipulation. The goal is to restore proper alignment so the body can hold its adjustment and recover naturally over time.'
+      ],
+      conditions: ['Chronic headaches and migraines', 'Neck stiffness and reduced mobility', 'Vertigo and balance concerns', 'Post-concussion symptoms', 'Upper back and shoulder tension'],
+      benefits: ['Gentle, low-force technique', 'Improved posture and head balance', 'Relief from recurring headaches', 'Support for overall nervous system function'],
+      process: ['Detailed consultation and health history review', 'Precise measurement and, when needed, imaging', 'A gentle, specific correction to the upper cervical spine', 'Follow-up checks to confirm the adjustment is holding'],
+      whoBenefits: 'Adults living with recurring headaches, lingering neck tension, or balance concerns often respond well, as do people seeking a very gentle style of care.',
+      faq: [
+        { q: 'Is upper cervical care painful?', a: 'No. The corrections are gentle and low-force, and most people feel relaxed during and after a visit.' },
+        { q: 'How is it different from a standard adjustment?', a: 'It focuses specifically on the top of the neck using precise analysis, rather than adjusting several areas of the spine at once.' },
+        { q: 'How soon might I notice results?', a: 'Some people notice changes within a few visits, while longer-standing concerns may take several weeks of consistent care.' }
+      ],
+      visitLength: '20 to 30 minutes', frequency: '1 to 2 visits per week initially', insurance: 'Often covered in part by major plans',
+      keywords: 'headache migraine vertigo dizziness balance neck atlas axis gentle nervous system',
+      relatedProviders: [
+        { name: 'Align Spine & Wellness', city: 'New York', state: 'NY', rating: 4.9, reviewCount: 214, phone: '(212) 555-0148' },
+        { name: 'Bay Area Spine Care', city: 'San Francisco', state: 'CA', rating: 4.9, reviewCount: 228, phone: '(415) 555-0190' },
+        { name: 'Peachtree Spine & Joint', city: 'Atlanta', state: 'GA', rating: 4.9, reviewCount: 261, phone: '(404) 555-0121' }
+      ]
+    },
+    {
+      title: 'Spinal Adjustments', slug: 'spinal-adjustments', navLabel: 'Adjustments', imageId: '1768507423533-b87b62769758',
+      intro: 'Spinal adjustments, also called manual manipulation, are the foundation of chiropractic care and help restore movement to restricted joints.',
+      paragraphs: [
+        'When joints in the spine become restricted, they can affect nearby muscles and nerves and limit comfortable movement. A targeted adjustment applies a controlled force to a specific joint to improve motion and reduce irritation.',
+        'Each treatment plan is tailored to the individual. Many practitioners combine adjustments with soft tissue work, stretching, and guidance on posture and movement to support lasting results.'
+      ],
+      conditions: ['General back and neck pain', 'Restricted or stiff joints', 'Muscle tension and spasms', 'Postural strain', 'Tension-related headaches'],
+      benefits: ['Improved joint mobility', 'Reduced muscle tension', 'Better posture and movement', 'A drug-free approach to pain relief'],
+      process: ['Assessment of posture, movement, and problem areas', 'A controlled, targeted adjustment to restricted joints', 'Supporting soft tissue and mobility work', 'Personalized guidance for movement and posture'],
+      whoBenefits: 'People with everyday aches, stiffness, or postural strain, as well as those looking for ongoing, non-surgical maintenance of spinal health.',
+      faq: [
+        { q: 'What is the popping sound during an adjustment?', a: 'It is simply gas releasing from within the joint, similar to the sound when you stretch your knuckles. It is normal and not a cause for concern.' },
+        { q: 'Are spinal adjustments safe?', a: 'For most people, adjustments are a safe and effective option. Your chiropractor reviews your history first to confirm it is appropriate for you.' },
+        { q: 'How many visits will I need?', a: 'It depends on your goals and condition. Some people feel better quickly, while others benefit from a longer plan of care.' }
+      ],
+      visitLength: '15 to 30 minutes', frequency: '1 to 3 visits per week, then as needed', insurance: 'Commonly covered by most major plans',
+      keywords: 'back pain stiffness manipulation joint mobility posture spine crack alignment',
+      relatedProviders: [
+        { name: 'Lakeshore Chiropractic', city: 'Chicago', state: 'IL', rating: 4.7, reviewCount: 143, phone: '(312) 555-0176' },
+        { name: 'Lone Star Spine Center', city: 'Austin', state: 'TX', rating: 4.9, reviewCount: 302, phone: '(512) 555-0112' },
+        { name: 'Liberty Chiropractic', city: 'Boston', state: 'MA', rating: 4.7, reviewCount: 155, phone: '(617) 555-0133' }
+      ]
+    },
+    {
+      title: 'Sports Chiropractic', slug: 'sports-chiropractic', navLabel: 'Sports', imageId: '1649751361457-01d3a696c7e6',
+      intro: 'Sports chiropractic focuses on preventing and treating injuries related to physical activity, helping athletes move and perform at their best.',
+      paragraphs: [
+        'Active bodies place unique demands on joints and muscles. Sports chiropractors assess movement patterns to find imbalances that may limit performance or lead to injury, then build a plan to address them.',
+        'Care often blends adjustments with soft tissue therapy, rehabilitation exercises, and recovery strategies. The aim is not only to relieve current symptoms but also to reduce the risk of future injury.'
+      ],
+      conditions: ['Sprains, strains, and overuse injuries', 'Joint and muscle imbalances', 'Reduced range of motion', 'Recurring athletic injuries', 'Slow recovery between training sessions'],
+      benefits: ['Improved athletic performance', 'Faster recovery after activity', 'Lower risk of repeat injury', 'Better flexibility and range of motion'],
+      process: ['Movement and performance assessment', 'Hands-on treatment of affected joints and muscles', 'Targeted rehabilitation and strengthening', 'Recovery and injury-prevention guidance'],
+      whoBenefits: 'Recreational and competitive athletes of all levels, as well as active individuals who want to train with fewer setbacks.',
+      faq: [
+        { q: 'Do I need to be a professional athlete?', a: 'Not at all. Anyone who is active, from weekend runners to gym regulars, can benefit from sports-focused care.' },
+        { q: 'Can this help me avoid future injuries?', a: 'Yes. A key part of sports chiropractic is identifying and correcting imbalances before they lead to injury.' },
+        { q: 'Will treatment interrupt my training?', a: 'Most plans are designed to work alongside your training, with guidance on when to rest and when to push.' }
+      ],
+      visitLength: '30 to 45 minutes', frequency: 'Weekly during recovery, then maintenance', insurance: 'Often eligible; verify sports-related terms',
+      keywords: 'athlete sports injury sprain strain performance recovery running mobility training',
+      relatedProviders: [
+        { name: 'Emerald City Spine', city: 'Seattle', state: 'WA', rating: 4.6, reviewCount: 119, phone: '(206) 555-0139' },
+        { name: 'Pacific Coast Chiropractic', city: 'Los Angeles', state: 'CA', rating: 4.8, reviewCount: 187, phone: '(213) 555-0193' },
+        { name: 'Mile High Chiropractic', city: 'Denver', state: 'CO', rating: 4.8, reviewCount: 98, phone: '(303) 555-0167' }
+      ]
+    },
+    {
+      title: 'Sciatica Treatment', slug: 'sciatica-treatment', navLabel: 'Sciatica', imageId: '1769029271190-36b22f5e6771',
+      intro: 'Sciatica treatment addresses pain that radiates along the sciatic nerve, often traveling from the lower back through the hip and down the leg.',
+      paragraphs: [
+        'Sciatica is usually a symptom of an underlying issue, such as a compressed nerve or a disc problem in the lower back. Effective care begins with identifying the source of the irritation.',
+        'Chiropractic care aims to relieve pressure on the affected nerve through adjustments, targeted therapies, and specific exercises, offering a non-surgical path toward relief and improved function.'
+      ],
+      conditions: ['Radiating leg and buttock pain', 'Lower back pain', 'Numbness or tingling in the leg', 'Muscle weakness in the leg or foot', 'Discomfort that worsens when sitting'],
+      benefits: ['Reduced nerve-related pain', 'Improved mobility and comfort', 'A non-surgical treatment option', 'Guidance to help prevent recurrence'],
+      process: ['Evaluation to locate the source of nerve irritation', 'Adjustments to reduce pressure on the nerve', 'Supporting therapies to calm inflammation', 'Exercises to strengthen and stabilize the lower back'],
+      whoBenefits: 'People experiencing radiating leg pain, tingling, or lower back discomfort who prefer to explore conservative care before considering surgery.',
+      faq: [
+        { q: 'How long does sciatica take to improve?', a: 'Many people notice gradual relief over a few weeks of consistent care, though timelines vary with the underlying cause.' },
+        { q: 'Can chiropractic care help without surgery?', a: 'For many cases, conservative care provides meaningful relief. Your provider will refer you if additional care is needed.' },
+        { q: 'What can I do at home?', a: 'Gentle movement, good posture, and the exercises your chiropractor recommends can support your recovery between visits.' }
+      ],
+      visitLength: '20 to 40 minutes', frequency: '2 to 3 visits per week during flare-ups', insurance: 'Frequently covered when medically necessary',
+      keywords: 'sciatica leg pain nerve lower back disc tingling numbness pinched hip',
+      relatedProviders: [
+        { name: 'Lone Star Spine Center', city: 'Austin', state: 'TX', rating: 4.9, reviewCount: 302, phone: '(512) 555-0112' },
+        { name: 'Twin Cities Chiropractic', city: 'Minneapolis', state: 'MN', rating: 4.8, reviewCount: 134, phone: '(612) 555-0158' },
+        { name: 'Sunshine Chiropractic', city: 'Miami', state: 'FL', rating: 4.7, reviewCount: 176, phone: '(305) 555-0184' }
+      ]
+    },
+    {
+      title: 'Neck Pain Relief', slug: 'neck-pain-relief', navLabel: 'Neck Pain', imageId: '1519824145371-296894a0daa9',
+      intro: 'Neck pain relief care targets stiffness, tension, and discomfort in the cervical spine, a common result of posture, stress, and daily strain.',
+      paragraphs: [
+        'Long hours at a desk, screen use, and stress can leave the neck tight and sore. Chiropractic care works to restore healthy movement and ease the muscle tension that often accompanies neck pain.',
+        'Treatment is tailored to the cause and may include gentle adjustments, soft tissue therapy, and practical advice on workstation setup and posture to help prevent the pain from returning.'
+      ],
+      conditions: ['Stiff or aching neck', 'Tension headaches', 'Reduced neck mobility', 'Posture-related strain', 'Shoulder and upper back tightness'],
+      benefits: ['Reduced neck stiffness and pain', 'Improved range of motion', 'Fewer tension headaches', 'Better posture and daily comfort'],
+      process: ['Assessment of neck movement and posture', 'Gentle adjustments to restore mobility', 'Soft tissue therapy to release tension', 'Posture and ergonomic guidance'],
+      whoBenefits: 'Office workers, students, and anyone whose neck feels tight or sore from prolonged sitting, screen time, or stress.',
+      faq: [
+        { q: 'Why does my neck feel stiff every morning?', a: 'Sleeping posture, pillow support, and daytime strain can all contribute. Your chiropractor can help identify the main factors.' },
+        { q: 'Can better posture really reduce neck pain?', a: 'Yes. Small changes to your workstation and daily habits often make a noticeable difference alongside treatment.' },
+        { q: 'Is treatment gentle?', a: 'Care is tailored to your comfort, and gentle techniques are available if you prefer a lighter approach.' }
+      ],
+      visitLength: '15 to 30 minutes', frequency: '1 to 2 visits per week initially', insurance: 'Typically covered by most major plans',
+      keywords: 'neck pain stiffness tension headache posture desk shoulder cervical strain',
+      relatedProviders: [
+        { name: 'Bay Area Spine Care', city: 'San Francisco', state: 'CA', rating: 4.9, reviewCount: 228, phone: '(415) 555-0190' },
+        { name: 'Align Spine & Wellness', city: 'New York', state: 'NY', rating: 4.9, reviewCount: 214, phone: '(212) 555-0148' },
+        { name: 'Emerald City Spine', city: 'Seattle', state: 'WA', rating: 4.6, reviewCount: 119, phone: '(206) 555-0139' }
+      ]
+    },
+    {
+      title: 'Back Pain Treatment', slug: 'back-pain-treatment', navLabel: 'Back Pain', imageId: '1540205895360-4ad4cffb3aa8',
+      intro: 'Back pain treatment addresses both sudden and long-standing discomfort in the upper, middle, and lower back through conservative, hands-on care.',
+      paragraphs: [
+        'Back pain is one of the most common reasons people seek care. It can stem from muscle strain, joint restriction, disc issues, or posture, and effective treatment starts with understanding the cause.',
+        'Chiropractic care combines adjustments, soft tissue therapy, and rehabilitation to relieve pain and restore function, while offering guidance to help you build a stronger, more resilient back.'
+      ],
+      conditions: ['Acute and chronic lower back pain', 'Mid and upper back tension', 'Muscle strain and spasms', 'Postural back pain', 'Stiffness that limits daily activity'],
+      benefits: ['Relief from acute and chronic pain', 'Improved strength and stability', 'Better movement and flexibility', 'A non-surgical, drug-free approach'],
+      process: ['Thorough assessment of the spine and posture', 'Adjustments to restore joint movement', 'Soft tissue and rehabilitation therapy', 'A personalized plan to help prevent recurrence'],
+      whoBenefits: 'Anyone dealing with new or ongoing back pain, from lifting strains to discomfort caused by long periods of sitting or standing.',
+      faq: [
+        { q: 'Should I rest or stay active with back pain?', a: 'Gentle movement is usually better than prolonged rest. Your chiropractor will guide you on safe activity.' },
+        { q: 'When should I be concerned about back pain?', a: 'Pain with numbness, weakness, or other warning signs deserves prompt evaluation, which your provider can arrange.' },
+        { q: 'Can care prevent future episodes?', a: 'Yes. Strengthening, posture, and movement guidance are key parts of reducing the chance of recurrence.' }
+      ],
+      visitLength: '20 to 40 minutes', frequency: '1 to 3 visits per week based on severity', insurance: 'Commonly covered by most insurance plans',
+      keywords: 'back pain lower back lumbar strain spasm posture stiffness chronic upper',
+      relatedProviders: [
+        { name: 'Lakeshore Chiropractic', city: 'Chicago', state: 'IL', rating: 4.7, reviewCount: 143, phone: '(312) 555-0176' },
+        { name: 'Peachtree Spine & Joint', city: 'Atlanta', state: 'GA', rating: 4.9, reviewCount: 261, phone: '(404) 555-0121' },
+        { name: 'Desert Wellness Chiropractic', city: 'Phoenix', state: 'AZ', rating: 4.6, reviewCount: 89, phone: '(602) 555-0177' }
+      ]
+    },
+    {
+      title: 'Pregnancy Chiropractic', slug: 'pregnancy-chiropractic', navLabel: 'Pregnancy', imageId: '1457342813143-a1ae27448a82',
+      intro: 'Pregnancy chiropractic offers gentle, supportive care that helps expectant mothers stay comfortable as the body changes through each trimester.',
+      paragraphs: [
+        'As pregnancy progresses, shifts in posture, weight, and the pelvis can create new aches and tension. Prenatal chiropractic care uses gentle, pregnancy-safe techniques to support comfort and balance.',
+        'Providers experienced in prenatal care use specialized tables and positioning to keep both mother and baby comfortable, with a focus on easing lower back, hip, and pelvic discomfort.'
+      ],
+      conditions: ['Lower back and hip discomfort', 'Pelvic pressure and tension', 'Sciatica during pregnancy', 'Postural strain from added weight', 'General aches related to pregnancy'],
+      benefits: ['Relief from pregnancy-related discomfort', 'Support for pelvic balance', 'Gentle, pregnancy-safe techniques', 'Improved comfort through each trimester'],
+      process: ['Consultation focused on your pregnancy and comfort', 'Positioning with pregnancy-friendly support', 'Gentle adjustments and soft tissue care', 'Guidance on movement and comfort at home'],
+      whoBenefits: 'Expectant mothers at any stage of pregnancy who are seeking gentle, drug-free relief from back, hip, or pelvic discomfort.',
+      faq: [
+        { q: 'Is chiropractic care safe during pregnancy?', a: 'Gentle, prenatal-focused care is widely used during pregnancy. Providers adapt every technique for your comfort and safety.' },
+        { q: 'When can I start prenatal care?', a: 'Care can begin at any trimester. Many mothers start early to stay comfortable as the body changes.' },
+        { q: 'Will special equipment be used?', a: 'Yes. Pregnancy-friendly tables and positioning help keep you comfortable throughout the visit.' }
+      ],
+      visitLength: '20 to 30 minutes', frequency: 'Every 1 to 2 weeks, adjusting near due date', insurance: 'Often covered; confirm prenatal terms',
+      keywords: 'pregnancy prenatal pregnant hip pelvic back trimester gentle mother sciatica',
+      relatedProviders: [
+        { name: 'Mile High Chiropractic', city: 'Denver', state: 'CO', rating: 4.8, reviewCount: 98, phone: '(303) 555-0167' },
+        { name: 'Twin Cities Chiropractic', city: 'Minneapolis', state: 'MN', rating: 4.8, reviewCount: 134, phone: '(612) 555-0158' },
+        { name: 'Sunshine Chiropractic', city: 'Miami', state: 'FL', rating: 4.7, reviewCount: 176, phone: '(305) 555-0184' }
+      ]
+    },
+    {
+      title: 'Pediatric Chiropractic', slug: 'pediatric-chiropractic', navLabel: 'Pediatric', imageId: '1632053003385-245d2569568a',
+      intro: 'Pediatric chiropractic provides gentle, age-appropriate care designed to support healthy movement and comfort as children grow.',
+      paragraphs: [
+        'Children are active and constantly developing, and everyday tumbles, posture, and growth can affect how they move. Pediatric care uses very light, gentle techniques suited to a child body.',
+        'Providers who work with children focus on comfort and reassurance, tailoring each visit to the age and needs of the child while keeping parents informed and involved.'
+      ],
+      conditions: ['Posture concerns as children grow', 'Discomfort from sports and play', 'General back and neck stiffness', 'Movement and coordination concerns', 'Tension related to heavy backpacks'],
+      benefits: ['Very gentle, child-friendly techniques', 'Support for healthy posture and movement', 'A calm, reassuring experience', 'Care tailored to each stage of growth'],
+      process: ['Friendly consultation with child and parent', 'Gentle assessment of movement and posture', 'Light, age-appropriate techniques', 'Guidance for parents on posture and activity'],
+      whoBenefits: 'Children and teens who are active, growing quickly, or experiencing posture and movement concerns that parents would like to address gently.',
+      faq: [
+        { q: 'Is chiropractic care gentle enough for children?', a: 'Yes. Techniques for children use very light pressure and are adapted to their size and age.' },
+        { q: 'What happens during a child visit?', a: 'Visits are relaxed and reassuring, with plenty of explanation so both child and parent feel comfortable.' },
+        { q: 'Do parents stay in the room?', a: 'Absolutely. Parents are encouraged to stay involved throughout every visit.' }
+      ],
+      visitLength: '15 to 25 minutes', frequency: 'As recommended for the child needs', insurance: 'Coverage varies; confirm pediatric terms',
+      keywords: 'pediatric child children kids posture backpack growth gentle teen coordination',
+      relatedProviders: [
+        { name: 'Peachtree Spine & Joint', city: 'Atlanta', state: 'GA', rating: 4.9, reviewCount: 261, phone: '(404) 555-0121' },
+        { name: 'Liberty Chiropractic', city: 'Boston', state: 'MA', rating: 4.7, reviewCount: 155, phone: '(617) 555-0133' },
+        { name: 'Lakeshore Chiropractic', city: 'Chicago', state: 'IL', rating: 4.7, reviewCount: 143, phone: '(312) 555-0176' }
+      ]
+    },
+    {
+      title: 'Auto Accident Recovery', slug: 'auto-accident-recovery', navLabel: 'Auto Accident', imageId: '1666214280557-f1b5022eb634',
+      intro: 'Auto accident recovery care helps people heal from injuries such as whiplash and back strain that often follow a motor vehicle collision.',
+      paragraphs: [
+        'Even a low-speed collision can strain the neck, back, and joints, and symptoms sometimes appear days later. Early evaluation helps identify injuries and begin recovery before they become long-standing.',
+        'Chiropractic care supports recovery through adjustments, soft tissue therapy, and rehabilitation, with documentation that can be helpful for insurance and claims when needed.'
+      ],
+      conditions: ['Whiplash and neck strain', 'Back and shoulder injuries', 'Headaches after a collision', 'Reduced range of motion', 'Stiffness and soft tissue injuries'],
+      benefits: ['Structured recovery after a collision', 'Relief from whiplash and strain', 'Restored movement and function', 'Documentation to support claims'],
+      process: ['Thorough post-accident evaluation', 'A recovery plan matched to your injuries', 'Adjustments and soft tissue therapy', 'Rehabilitation and progress tracking'],
+      whoBenefits: 'Anyone recovering from a recent motor vehicle accident, especially those experiencing neck, back, or shoulder pain, stiffness, or headaches.',
+      faq: [
+        { q: 'How soon should I seek care after an accident?', a: 'As soon as possible. Early evaluation helps catch injuries that may not cause symptoms right away.' },
+        { q: 'What if I feel fine after the accident?', a: 'Some injuries take days to surface. A check-up can provide peace of mind and an early start to recovery.' },
+        { q: 'Can you provide documentation for my claim?', a: 'Yes. Detailed records of your injuries and care can support insurance and legal claims when needed.' }
+      ],
+      visitLength: '30 to 45 minutes', frequency: '2 to 3 visits per week early in recovery', insurance: 'Often covered under auto injury claims',
+      keywords: 'auto accident car crash whiplash injury collision claim recovery neck back',
+      relatedProviders: [
+        { name: 'Sunshine Chiropractic', city: 'Miami', state: 'FL', rating: 4.7, reviewCount: 176, phone: '(305) 555-0184' },
+        { name: 'Desert Wellness Chiropractic', city: 'Phoenix', state: 'AZ', rating: 4.6, reviewCount: 89, phone: '(602) 555-0177' },
+        { name: 'Pacific Coast Chiropractic', city: 'Los Angeles', state: 'CA', rating: 4.8, reviewCount: 187, phone: '(213) 555-0193' }
+      ]
+    },
+    {
+      title: 'Spinal Decompression', slug: 'spinal-decompression', navLabel: 'Decompression', imageId: '1650044252595-cacd425982ff',
+      intro: 'Spinal decompression is a non-surgical therapy that gently stretches the spine to relieve pressure on discs and nerves.',
+      paragraphs: [
+        'Using a specialized table, spinal decompression applies gentle, controlled traction to create space between vertebrae. This can reduce pressure on discs and encourage healing in the lower back and neck.',
+        'The therapy is typically comfortable and relaxing, and it is often combined with other chiropractic care to support disc-related conditions without surgery.'
+      ],
+      conditions: ['Herniated or bulging discs', 'Degenerative disc concerns', 'Sciatica from disc pressure', 'Chronic lower back pain', 'Pinched-nerve symptoms'],
+      benefits: ['Non-surgical relief for disc pressure', 'Reduced pressure on spinal nerves', 'A comfortable, relaxing therapy', 'Support for long-term disc health'],
+      process: ['Evaluation to confirm suitability', 'Comfortable positioning on the decompression table', 'Gentle, controlled traction sessions', 'Supporting care and progress review'],
+      whoBenefits: 'People with disc-related pain, sciatica, or chronic lower back discomfort who want to explore non-surgical options for relief.',
+      faq: [
+        { q: 'Does spinal decompression hurt?', a: 'Most people find it comfortable and even relaxing. The stretch is gentle and gradual.' },
+        { q: 'How long is each session?', a: 'Sessions commonly last around twenty to thirty minutes, and several sessions are usually recommended.' },
+        { q: 'Is it a substitute for surgery?', a: 'It is a conservative option that helps many people avoid or delay surgery, though it is not right for every case.' }
+      ],
+      visitLength: '20 to 30 minutes', frequency: 'Often several sessions over several weeks', insurance: 'Coverage varies; verify decompression terms',
+      keywords: 'decompression disc herniated bulging traction non-surgical sciatica pinched nerve lower back',
+      relatedProviders: [
+        { name: 'Twin Cities Chiropractic', city: 'Minneapolis', state: 'MN', rating: 4.8, reviewCount: 134, phone: '(612) 555-0158' },
+        { name: 'Lone Star Spine Center', city: 'Austin', state: 'TX', rating: 4.9, reviewCount: 302, phone: '(512) 555-0112' },
+        { name: 'Bay Area Spine Care', city: 'San Francisco', state: 'CA', rating: 4.9, reviewCount: 228, phone: '(415) 555-0190' }
+      ]
+    }
+  ];
+
+  componentDidMount() {
+    this._onScroll = () => { this.updateActive(); };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    const hash = (window.location.hash || '').replace('#', '');
+    if (hash && this.services.some((s) => s.slug === hash)) {
+      const go = () => this.scrollToService(hash, true);
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(() => setTimeout(go, 120)); }
+      else { setTimeout(go, 420); }
+    } else {
+      setTimeout(() => this.updateActive(), 200);
+    }
+  }
+
+  componentWillUnmount() {
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    clearTimeout(this._hlT);
+  }
+
+  navOffset() {
+    const h = (this.headerEl ? this.headerEl.offsetHeight : 68) + (this.subnavEl ? this.subnavEl.offsetHeight : 64) + 18;
+    return h;
+  }
+
+  scrollToService(slug, highlight) {
+    const el = document.getElementById(slug);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - this.navOffset();
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    try { history.replaceState(null, '', '#' + slug); } catch (e) {}
+    const next = { activeSlug: slug };
+    if (highlight) {
+      next.highlightSlug = slug;
+      clearTimeout(this._hlT);
+      this._hlT = setTimeout(() => this.setState({ highlightSlug: null }), 1600);
+    }
+    this.setState(next);
+  }
+
+  onNavClick(slug) { this.scrollToService(slug, true); }
+  onSelectResult(slug) { this.setState({ query: '' }); this.scrollToService(slug, true); }
+
+  updateActive() {
+    const off = this.navOffset() + 12;
+    let cur = this.services.length ? this.services[0].slug : null;
+    for (let k = 0; k < this.services.length; k++) {
+      const el = document.getElementById(this.services[k].slug);
+      if (el && (el.getBoundingClientRect().top - off) <= 0) cur = this.services[k].slug;
+    }
+    if (cur && cur !== this.state.activeSlug) this.setState({ activeSlug: cur });
+  }
+
+  stars(r) {
+    const full = Math.round(r);
+    return '★★★★★'.slice(0, full) + '☆☆☆☆☆'.slice(0, 5 - full);
+  }
+
+  renderVals() {
+    const q = (this.state.query || '').trim().toLowerCase();
+    const poolIds = ['1699523229487-bddb965a3307', '1768507423533-b87b62769758', '1649751361457-01d3a696c7e6', '1769029271190-36b22f5e6771', '1519824145371-296894a0daa9', '1540205895360-4ad4cffb3aa8', '1457342813143-a1ae27448a82', '1632053003385-245d2569568a', '1666214280557-f1b5022eb634', '1650044252595-cacd425982ff'];
+
+    const services = this.services.map((s, i) => ({
+      ...s,
+      rowClass: (i % 2 === 1 ? 'is-reverse' : '') + (s.slug === this.state.highlightSlug ? ' is-highlight' : ''),
+      imgStyle: "background-image:url('" + this.img(s.imageId, 1200) + "')",
+      providers: s.relatedProviders.map((p, j) => ({
+        ...p,
+        specialtyLabel: s.navLabel,
+        locLabel: p.city + ', ' + p.state,
+        stars: this.stars(p.rating),
+        ratingStr: p.rating.toFixed(1),
+        phoneHref: 'tel:' + p.phone.replace(/[^\d+]/g, ''),
+        imgStyle: "background-image:url('" + this.img(poolIds[(i * 3 + j) % poolIds.length], 600) + "')",
+        profileHref: './Nationwide Chiropractic.dc.html#listings'
+      }))
+    }));
+
+    const nav = this.services.map((s) => ({
+      label: s.navLabel,
+      slug: s.slug,
+      activeClass: s.slug === this.state.activeSlug ? 'is-active' : '',
+      onClick: () => this.onNavClick(s.slug)
+    }));
+
+    const results = q ? this.services
+      .filter((s) => (s.title + ' ' + s.navLabel + ' ' + s.keywords + ' ' + s.conditions.join(' ')).toLowerCase().includes(q))
+      .map((s) => ({ title: s.title, sub: s.navLabel + ' · Treatment', onSelect: () => this.onSelectResult(s.slug) })) : [];
+
+    return {
+      services,
+      nav,
+      query: this.state.query,
+      onSearch: (e) => this.setState({ query: e.target.value }),
+      searchResults: results,
+      showResults: q.length > 0,
+      noResults: q.length > 0 && results.length === 0,
+      setHeaderRef: (el) => { if (el) this.headerEl = el; },
+      setSubnavRef: (el) => { if (el) this.subnavEl = el; }
+    };
+  }
+}
+</script>
+</body>
+</html>

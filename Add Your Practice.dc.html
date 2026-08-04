@@ -43,6 +43,16 @@
   .nc-step.done { background: #e8f1ff; color: #006AFF; border-color: #006AFF; }
   .nc-chip { cursor: pointer; transition: background .14s, border-color .14s, color .14s; }
   .nc-chip.selected { background: #006AFF; color: #fff; border-color: #006AFF; }
+  /* Keep Services reachable at every width; drop lower-priority links so the nav never overflows */
+  @media (max-width: 760px) {
+    header { padding: 12px 18px !important; gap: 14px !important; }
+    header nav { gap: 14px !important; }
+    header .nc-link { display: none !important; }
+    header .nc-link.nc-nav-services { display: inline-block !important; }
+    header .nc-brand { font-size: 15px !important; }
+    header .nc-brand + span { display: none !important; }
+    header nav a:not(.nc-link) { white-space: nowrap !important; font-size: 13px !important; padding: 9px 14px !important; }
+  }
 </style>
 </helmet>
 
@@ -64,6 +74,7 @@
     </a>
     <nav style="display: flex; align-items: center; gap: 30px;">
       <a class="nc-link" href="./Nationwide Chiropractic.dc.html" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Home</a>
+      <a class="nc-link nc-nav-services" href="./Services.dc.html" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Services</a>
       <a class="nc-link" href="./Nationwide Chiropractic.dc.html#about" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">About</a>
       <a class="nc-link" href="./Nationwide Chiropractic.dc.html#resources" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Resources</a>
       <a class="nc-link" href="./Nationwide Chiropractic.dc.html#contact" style="text-decoration: none; color: #5b6b85; font-weight: 700; font-size: 15px; transition: color .15s;">Contact</a>
